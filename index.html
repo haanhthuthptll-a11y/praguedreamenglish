@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prague Dream – Study and build your career in the Czech Republic</title>
+<meta name="description" content="Prague Dream helps young Vietnamese students and parents plan university study, visas, residence and careers in the Czech Republic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lora:wght@600;700&display=swap">
+<style>
+/* ============ DESIGN TOKENS (edit colours here) ============ */
+:root{
+  --g900:#0f3326; --g800:#164534; --g700:#1d5a44; --g600:#25704f; --g500:#2f8560;
+  --g200:#cfe6d8; --g100:#e7f3ec; --g50:#f3f9f5;
+  --cream:#fbf9f4; --gold:#e3b04b;
+  --ink:#17221d; --muted:#4b5c54; --line:#d8e3dc; --white:#fff;
+  --radius:14px; --shadow:0 6px 24px rgba(15,51,38,.08);
+  --max:1120px;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.65;color:var(--ink);background:var(--cream)}
+img{max-width:100%;display:block}
+a{color:var(--g600);text-underline-offset:3px}
+a:hover{color:var(--g800)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);color:var(--g900);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,4.5vw,3.1rem)}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);margin-top:0}
+h3{font-size:1.25rem}
+h4{font-size:1.05rem;margin:1.2em 0 .4em;color:var(--g800)}
+p{margin:0 0 1em}
+ul,ol{padding-left:1.3em;margin:0 0 1em}
+li{margin:.25em 0}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+.narrow{max-width:820px}
+.skip{position:absolute;left:-999px;top:0;background:var(--g900);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:10px;top:10px}
+.muted{color:var(--muted)}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--g600);margin-bottom:.6em}
+.lead{font-size:1.15rem;color:var(--muted)}
+
+/* ============ HEADER / NAV ============ */
+header.site{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g900);font-family:var(--serif);font-weight:700;font-size:1.3rem;white-space:nowrap}
+.logo svg{flex:none}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+nav.main li{position:relative;margin:0}
+nav.main a,nav.main button.dd{display:flex;align-items:center;gap:4px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font:600 .95rem var(--font);background:none;border:0;cursor:pointer}
+nav.main a:hover,nav.main button.dd:hover{background:var(--g100);color:var(--g900)}
+nav.main a.active,nav.main button.dd.active{color:var(--g700);box-shadow:inset 0 -2px 0 var(--g500)}
+.dd svg{transition:transform .2s}
+.submenu{position:absolute;top:100%;left:0;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:none}
+.submenu a{font-weight:500!important;padding:9px 12px!important}
+li.open>.submenu{display:block}
+li.open>.dd svg{transform:rotate(180deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font:700 1rem var(--font);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s;line-height:1.2}
+.btn-primary{background:var(--g700);color:#fff}
+.btn-primary:hover{background:var(--g900);color:#fff}
+.btn-gold{background:var(--gold);color:var(--g900)}
+.btn-gold:hover{background:#f0c464;color:var(--g900)}
+.btn-ghost{border-color:var(--g700);color:var(--g700);background:transparent}
+.btn-ghost:hover{background:var(--g100)}
+.btn-light{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-light:hover{background:rgba(255,255,255,.12);color:#fff}
+.btn-sm{padding:8px 14px;font-size:.88rem}
+nav.main .nav-cta{margin-left:8px;background:var(--g700);color:#fff;border-radius:999px;padding:10px 18px}
+nav.main .nav-cta:hover{background:var(--g900);color:#fff}
+.burger{display:none;background:none;border:0;padding:10px;cursor:pointer;border-radius:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--g900);margin:5px 0;transition:.2s}
+@media (max-width:1020px){
+  .burger{display:block}
+  header.site{backdrop-filter:none;background:var(--cream)}
+  nav.main{position:fixed;inset:70px 0 0 0;background:var(--cream);overflow-y:auto;display:none;padding:12px 20px 40px}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;align-items:stretch}
+  nav.main a,nav.main button.dd{width:100%;justify-content:space-between;padding:14px 12px;font-size:1.05rem}
+  .submenu{position:static;box-shadow:none;border:0;border-left:3px solid var(--g200);border-radius:0;margin:0 0 8px 12px;padding:0 0 0 6px}
+  nav.main .nav-cta{margin:12px 0 0;justify-content:center}
+  body.menu-open{overflow:hidden}
+}
+
+/* ============ LAYOUT BLOCKS ============ */
+section.block{padding:64px 0}
+section.block.alt{background:#fff}
+section.block.tint{background:var(--g50)}
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{background:linear-gradient(135deg,var(--g900),var(--g700));color:#fff;padding:52px 0 46px}
+.page-head h1{color:#fff;margin-bottom:.3em}
+.page-head p{color:#d9ebe1;max-width:720px;font-size:1.1rem;margin:0}
+.crumbs{font-size:.9rem;margin-bottom:14px}
+.crumbs a{color:#bfe0cf;text-decoration:none}
+.crumbs a:hover{color:#fff;text-decoration:underline}
+.crumbs span{color:#9cc6b1;margin:0 6px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;margin-bottom:20px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h3{margin-bottom:.4em}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--g200);color:var(--ink)}
+a.card .more{margin-top:auto;padding-top:12px;color:var(--g600);font-weight:700;font-size:.95rem}
+.tag{display:inline-block;background:var(--g100);color:var(--g800);font-weight:600;font-size:.78rem;padding:3px 10px;border-radius:10px;margin-bottom:10px}
+.icon{width:46px;height:46px;border-radius:12px;background:var(--g100);color:var(--g700);display:grid;place-items:center;margin-bottom:14px;font-weight:700;font-family:var(--serif);font-size:1.15rem}
+.note{background:var(--g50);border-left:4px solid var(--g500);padding:16px 20px;border-radius:0 10px 10px 0;margin:1.2em 0}
+.note.warn{background:#fff8e8;border-color:var(--gold)}
+.note p:last-child{margin:0}
+.section-title{margin:48px 0 18px}
+.section-title:first-child{margin-top:0}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.pros,.cons{border-radius:10px;padding:14px 16px;font-size:.95rem}
+.pros{background:var(--g50);border:1px solid var(--g200)}
+.cons{background:#fdf4f2;border:1px solid #f1d6cf}
+.pros strong,.cons strong{display:block;margin-bottom:4px}
+.pros ul,.cons ul{margin:0}
+@media (max-width:640px){.pros-cons{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1em;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-size:.92rem;margin:0}
+.field-img{border-radius:var(--radius);aspect-ratio:16/7;object-fit:cover;width:100%;margin-bottom:20px}
+.field{padding:34px 0;border-top:1px solid var(--line)}
+.field:first-of-type{border-top:0;padding-top:0}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--g100);color:var(--g900);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+
+/* prompts */
+.prompt{position:relative;background:var(--g900);color:#e8f4ee;border-radius:12px;padding:20px 20px 18px;margin:12px 0 22px;font-size:.95rem;line-height:1.6}
+.prompt .label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--gold);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+.prompt .body{white-space:pre-wrap}
+.copy{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font:600 .82rem var(--font);cursor:pointer;text-transform:none;letter-spacing:0}
+.copy:hover{background:rgba(255,255,255,.22)}
+.letter{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px;font-size:.97rem;white-space:pre-wrap;margin:12px 0 22px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 20px;margin:0 0 14px}
+details summary{cursor:pointer;font-weight:700;padding:16px 0;color:var(--g800);list-style-position:outside}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+details>*:last-child{margin-bottom:18px}
+
+/* checklist */
+.checklist{list-style:none;padding:0}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer}
+.checklist label:hover{background:var(--g50)}
+.checklist input{width:20px;height:20px;accent-color:var(--g600);margin-top:3px;flex:none}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* forms (prompt generators) */
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.gen .full{grid-column:1/-1}
+.gen label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.gen input,.gen select,.gen textarea{width:100%;padding:11px 13px;border:1.5px solid #c3d3ca;border-radius:10px;font:inherit;font-size:.97rem;background:#fff;color:var(--ink)}
+.gen input:focus,.gen select:focus,.gen textarea:focus{border-color:var(--g500);outline:none;box-shadow:0 0 0 3px var(--g100)}
+.gen textarea{min-height:90px;resize:vertical}
+@media (max-width:640px){.gen{grid-template-columns:1fr}}
+
+/* steps / roadmap */
+.roadmap{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;counter-reset:step;position:relative}
+.roadmap li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:56px 16px 18px;margin:0;font-weight:600;font-size:.97rem;line-height:1.4;counter-increment:step}
+.roadmap li::before{content:counter(step);position:absolute;top:14px;left:16px;width:32px;height:32px;border-radius:50%;background:var(--g700);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.roadmap li:not(:last-child)::after{content:"";position:absolute;top:30px;left:56px;right:-14px;height:2px;background:var(--g200)}
+.roadmap small{display:block;font-weight:400;color:var(--muted);margin-top:6px;font-size:.88rem}
+@media (max-width:1020px){.roadmap{grid-template-columns:repeat(3,1fr)}.roadmap li::after{display:none}}
+@media (max-width:600px){.roadmap{grid-template-columns:1fr}.roadmap li{padding:16px 16px 16px 64px}.roadmap li::before{top:50%;transform:translateY(-50%)}}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 14px 48px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--g100);color:var(--g800);font-weight:700;display:grid;place-items:center}
+
+/* hero */
+.hero{background:radial-gradient(circle at 85% 20%,#2a7a58 0,transparent 45%),linear-gradient(140deg,var(--g900) 0,var(--g700) 100%);color:#fff;padding:72px 0 80px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{color:#fff}
+.hero p{color:#d6eadf;font-size:1.15rem;max-width:560px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-img{position:relative}
+.hero-img img{border-radius:24px;aspect-ratio:8/7;object-fit:cover;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.hero-img::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:2px solid var(--gold);border-radius:28px;z-index:-0;opacity:.6}
+.hero-img img{position:relative}
+.audience{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.audience span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:.9rem}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:48px 0 56px}}
+
+.about{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
+.about img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%;object-position:top}
+.facts{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.fact{background:var(--g50);border:1px solid var(--g200);border-radius:12px;padding:12px 18px}
+.fact b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--g700)}
+.fact span{font-size:.9rem;color:var(--muted)}
+@media (max-width:800px){.about{grid-template-columns:1fr}.about img{max-width:320px}}
+.mission{font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.6;color:var(--g900)}
+
+.student{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.student img{aspect-ratio:4/5;object-fit:cover;width:100%;object-position:top}
+.student .txt{padding:20px 22px 24px}
+.student h3{margin-bottom:.2em}
+
+/* tabs (careers) */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.subnav li{margin:0}
+.subnav a{display:block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem;background:#fff}
+.subnav a:hover{border-color:var(--g500)}
+.subnav a.current{background:var(--g700);color:#fff;border-color:var(--g700)}
+
+/* CTA + footer */
+.cta{background:linear-gradient(135deg,var(--g800),var(--g600));color:#fff;padding:64px 0}
+.cta-box{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.cta h2{color:#fff}
+.cta p{color:#dcefe4}
+.cta ul{color:#dcefe4;margin:0}
+.cta .actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cta .small{font-size:.9rem;color:#bfe0cf}
+.cta .small a{color:#fff}
+@media (max-width:800px){.cta-box{grid-template-columns:1fr}}
+footer.site{background:var(--g900);color:#c8ded2;padding:52px 0 28px;font-size:.95rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+footer h4{color:#fff;font-family:var(--font);font-size:.95rem;margin:0 0 12px;text-transform:uppercase;letter-spacing:.08em}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:7px 0}
+footer a{color:#c8ded2;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .logo{color:#fff;margin-bottom:12px}
+footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:.85rem;color:#93b6a4}
+@media (max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer .cols{grid-template-columns:1fr}body{font-size:16px}section.block{padding:48px 0}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--g900);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;transition:transform .25s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header.site,.cta,footer.site{display:none}.page{display:block!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#home" aria-label="Prague Dream home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1d5a44"/><path d="M8 24h18M10 24V15l3-4 3 4v9M18 24V12l2-4 2 4v12M24 24v-6l1.5-2 1.5 2v6" stroke="#e3b04b" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+      Prague Dream
+    </a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li class="has-sub">
+          <button class="dd" aria-expanded="false" data-nav="study">Study <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+          <div class="submenu">
+            <a href="#study">Study overview</a>
+            <a href="#bachelor">Bachelor's Studies</a>
+            <a href="#master">Master's Studies</a>
+            <a href="#doctoral">Doctoral Studies</a>
+            <a href="#recognition">Qualification Recognition</a>
+          </div>
+        </li>
+        <li class="has-sub">
+          <button class="dd" aria-expanded="false" data-nav="visa">Visa <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+          <div class="submenu">
+            <a href="#visa">Visa overview</a>
+            <a href="#visa-booking">Free Appointment Booking</a>
+            <a href="#visa-documents">Application Preparation</a>
+            <a href="#visa-tracking">Application Tracking</a>
+          </div>
+        </li>
+        <li class="has-sub">
+          <button class="dd" aria-expanded="false" data-nav="careers">Careers <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+          <div class="submenu">
+            <a href="#careers">Careers overview</a>
+            <a href="#jobs">Job Search Websites</a>
+            <a href="#cv">How to Write a CV</a>
+            <a href="#cover-letter">How to Write a Cover Letter</a>
+            <a href="#personal-brand">How to Build a Personal Brand</a>
+          </div>
+        </li>
+        <li><a href="#guidance" data-nav="guidance">Detailed Guidance</a></li>
+        <li><a href="#students" data-nav="students">Featured Students</a></li>
+        <li><a class="nav-cta" href="#contact">Get your roadmap</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ======================= HOME ======================= -->
+<div class="page" id="p-home" data-title="Home" data-group="home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">Study · Visa · Career in the Czech Republic</div>
+        <h1>Your personal roadmap from the classroom to a career in Czechia</h1>
+        <p>Prague Dream is a place where young people and students can find answers to their questions and overcome difficulties when preparing to study in the Czech Republic. You receive a detailed roadmap tailored to your abilities and personal interests.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#contact">Get your personal roadmap</a>
+          <a class="btn btn-light" href="#study">Explore study options</a>
+        </div>
+        <div class="audience" aria-label="Who Prague Dream is for">
+          <span>Bachelor's applicants</span><span>Master's applicants</span><span>Doctoral applicants</span><span>Parents</span>
+        </div>
+      </div>
+      <div class="hero-img"><img src="images/hero-students.jpg" alt="A group of smiling students holding notebooks outside a university building" width="640" height="560"></div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="container narrow" style="text-align:center">
+      <div class="eyebrow">Our mission</div>
+      <p class="mission">Prague Dream supports young Vietnamese people throughout their journey of gaining knowledge and building careers in the Czech Republic. We help you overcome barriers in university applications and complex residence procedures, and we design personalised roadmaps from the classroom to the labour market, so every student can confidently build a personal brand and achieve lasting success in Europe.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="eyebrow">How Prague Dream helps</div>
+      <h2>Support at every step</h2>
+      <p class="lead" style="max-width:720px">Beyond choosing a study programme, Prague Dream provides a complete career roadmap, including guidance on building a personal brand so you can establish your professional position.</p>
+      <div class="grid g3" style="margin-top:28px">
+        <div class="card"><div class="icon">1</div><h3>Universities and programmes</h3><p>Advice on universities and study programmes that suit your abilities and financial circumstances.</p></div>
+        <div class="card"><div class="icon">2</div><h3>Admissions preparation</h3><p>Entrance exam strategies, personal statements, emailing supervisors (doctoral candidates), contacting admissions teams and interview preparation.</p></div>
+        <div class="card"><div class="icon">3</div><h3>Admission and visa documents</h3><p>Preparing your documents for university admission and visa applications.</p></div>
+        <div class="card"><div class="icon">4</div><h3>Administration and residence</h3><p>Guidance on administrative and residence procedures in Vietnam and in the Czech Republic, including residence permit renewals.</p></div>
+        <div class="card"><div class="icon">5</div><h3>Learning and research</h3><p>Learning materials and guidance on finding sources for research and theses.</p></div>
+        <div class="card"><div class="icon">6</div><h3>Career and personal brand</h3><p>Job search strategies, defining career goals and building your personal brand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="container about">
+      <img src="images/thu.jpg" alt="Portrait of Thư, founder of Prague Dream" width="680" height="1000" loading="lazy">
+      <div>
+        <div class="eyebrow">Meet your advisor</div>
+        <h2>Hello, I'm Thư</h2>
+        <p>I am a Master's student in International Business, specialising in international supply chains and import/export policies. Alongside my professional work, I have two years of experience designing personalised study roadmaps and advising international students on residence procedures.</p>
+        <p>From 2024 to 2026, I supported three cohorts of students throughout their study abroad journeys. Two of them are now completing their theses and preparing to graduate.</p>
+        <div class="facts">
+          <div class="fact"><b>2 years</b><span>designing study roadmaps</span></div>
+          <div class="fact"><b>3 cohorts</b><span>supported, 2024–2026</span></div>
+        </div>
+        <p style="margin-top:24px"><a class="btn btn-ghost" href="#students">Meet featured students</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="eyebrow">Your study abroad roadmap</div>
+      <h2>Six steps from application to career</h2>
+      <p class="lead" style="max-width:700px;margin-bottom:30px">Every journey is different, but most follow these stages. Prague Dream can guide you through one step or the whole way.</p>
+      <ol class="roadmap">
+        <li>Choose a study programme<small><a href="#study">Study guides</a></small></li>
+        <li>Apply and prepare for entrance exams and interviews<small><a href="#bachelor-exams">Exam preparation</a></small></li>
+        <li>Apply for your visa<small><a href="#visa-documents">Required documents</a></small></li>
+        <li>Book your biometrics appointment and collect your residence permit<small><a href="#visa-booking">Appointment booking</a></small></li>
+        <li>Study<small><a href="#bachelor-sources">Learning resources</a></small></li>
+        <li>Find employment<small><a href="#careers">Career guides</a></small></li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= STUDY OVERVIEW ======================= -->
+<div class="page" id="p-study" data-title="Study" data-group="study">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span>Study</div>
+    <h1>Study in the Czech Republic</h1>
+    <p>Guides for every degree level, from choosing a programme to having your qualifications recognised.</p>
+  </div></div>
+  <section class="block"><div class="container">
+    <div class="grid g2">
+      <a class="card" href="#bachelor"><span class="tag">Undergraduate</span><h3>Bachelor's Studies</h3><p>Find a programme with AI, popular universities, entrance exams, documents, contacting admissions and Erasmus.</p><span class="more">Explore bachelor's →</span></a>
+      <a class="card" href="#master"><span class="tag">Postgraduate</span><h3>Master's Studies</h3><p>The Czech master's degree system, study modes, programme search, admissions and interview preparation.</p><span class="more">Explore master's →</span></a>
+      <a class="card" href="#doctoral"><span class="tag">Research</span><h3>Doctoral Studies</h3><p>Choosing a dissertation topic and supervisor, and preparing your application documents.</p><span class="more">Explore doctoral →</span></a>
+      <a class="card" href="#recognition"><span class="tag">Nostrifikace</span><h3>Qualification Recognition</h3><p>How to have your secondary school diploma recognised by a university or a regional authority.</p><span class="more">Learn about recognition →</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= BACHELOR ======================= -->
+<div class="page" id="p-bachelor" data-title="Bachelor's Studies" data-group="study">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#study">Study</a><span>/</span>Bachelor's</div>
+    <h1>Bachelor's Studies</h1>
+    <p>Everything you need to plan your bachelor's application in the Czech Republic, step by step.</p>
+  </div></div>
+  <section class="block"><div class="container">
+    <div class="grid g3">
+      <a class="card" href="#bachelor-ai"><div class="icon">A1</div><h3>Find a programme with AI</h3><p>Identify your needs and generate a personalised AI prompt to search for programmes.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#bachelor-universities"><div class="icon">A2</div><h3>Popular universities and fields</h3><p>Medicine, engineering, economics, natural sciences and agriculture: where to study each.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#bachelor-exams"><div class="icon">A3</div><h3>Entrance examinations</h3><p>Admission methods, AI prompts for preparation, study materials, motivation letters and interviews.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#documents"><div class="icon">A4</div><h3>Required application documents</h3><p>An interactive checklist and accepted language certificates.</p><span class="more">Open checklist →</span></a>
+      <a class="card" href="#contact-admissions"><div class="icon">A5</div><h3>Contacting the admissions office</h3><p>Which office to contact, ready-made enquiry emails in English and Czech, and AI prompts.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#erasmus"><div class="icon">A6</div><h3>Erasmus+ opportunities</h3><p>Exchange studies and internships abroad while you study at a Czech university.</p><span class="more">Open guide →</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= A1 ======================= -->
+<div class="page" id="p-bachelor-ai" data-title="Find a Bachelor's Programme with AI" data-group="study" data-parent="bachelor">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span><a href="#bachelor">Bachelor's</a><span>/</span>Find a programme with AI</div>
+    <h1>How to use AI to find a suitable programme</h1>
+    <p>Start by understanding what you need, then let AI do the first round of research, and always verify the results.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back" href="#bachelor">← Back to Bachelor's Studies</a>
+    <h2>1. Identify your own needs</h2>
+    <p>Answer these questions before you start searching.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Criterion</th><th>Guiding question</th></tr></thead>
+      <tbody>
+        <tr><td>Interests</td><td>Which subjects do you enjoy studying?</td></tr>
+        <tr><td>Abilities</td><td>Are your strengths mathematics, languages, science or communication?</td></tr>
+        <tr><td>Career</td><td>What job would you like after graduation?</td></tr>
+        <tr><td>Languages</td><td>What is your current Czech and English level?</td></tr>
+        <tr><td>Finances</td><td>What is your annual budget for tuition and living expenses?</td></tr>
+        <tr><td>Location</td><td>Prague, Brno, Ostrava or another city?</td></tr>
+        <tr><td>Exam ability</td><td>Which entrance exams can you take?</td></tr>
+        <tr><td>Long-term goals</td><td>Work in Czechia, elsewhere in the EU, or return to Vietnam?</td></tr>
+        <tr><td>Application documents</td><td>What grades, qualifications and certificates do you have now?</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="section-title">2. Find university programmes with AI</h2>
+    <p>Enter your information and we'll generate a personalised prompt for ChatGPT or any other AI tool.</p>
+    <form class="card gen" id="gen-ba" onsubmit="return false">
+      <div><label for="ba-field">Field of interest</label><input id="ba-field" placeholder="e.g. Economics and business"></div>
+      <div><label for="ba-lang">Language of instruction</label><select id="ba-lang"><option>Czech</option><option>English</option><option>Czech or English</option></select></div>
+      <div><label for="ba-level">Language proficiency</label><select id="ba-level"><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+      <div><label for="ba-city">City</label><input id="ba-city" placeholder="e.g. Anywhere in Czechia"></div>
+      <div><label for="ba-year">Admission year</label><input id="ba-year" placeholder="e.g. 2027/2028"></div>
+      <div><label for="ba-budget">Budget</label><input id="ba-budget" placeholder="e.g. Prefer tuition-free programmes"></div>
+      <div class="full"><label for="ba-extra">Grades, strengths and additional information</label><textarea id="ba-extra" placeholder="e.g. GPA 8.5, strong in maths, IELTS 6.0…"></textarea></div>
+    </form>
+    <div class="prompt"><div class="label">Your personalised prompt <button class="copy" data-copy="#ba-out">Copy prompt</button></div><div class="body" id="ba-out"></div></div>
+
+    <h2 class="section-title">3. How to verify AI results</h2>
+    <div class="note warn"><p><strong>Always check AI answers against official sources.</strong> AI can give incorrect information about deadlines, tuition, entrance exams, programme names or language requirements. Verify everything on each <strong>faculty's</strong> official website, not just the university's general website.</p></div>
+
+    <h3 class="section-title">Official university search websites</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Website</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.studyin.cz/" target="_blank" rel="noopener">Study in Czechia – Study Programmes</a></td><td>Find programmes by subject, language and city</td></tr>
+        <tr><td><a href="https://www.studyin.cz/" target="_blank" rel="noopener">Study in Czechia – Universities</a></td><td>List of universities</td></tr>
+        <tr><td><a href="https://www.msmt.cz/" target="_blank" rel="noopener">MŠMT</a></td><td>Czech Ministry of Education: legal and educational information</td></tr>
+        <tr><td><a href="https://www.vysokeskoly.cz/" target="_blank" rel="noopener">Vysoké školy</a></td><td>Search for universities and programmes in Czech</td></tr>
+        <tr><td><a href="https://www.topuniversities.com/" target="_blank" rel="noopener">QS Rankings</a></td><td>International rankings</td></tr>
+        <tr><td><a href="https://www.timeshighereducation.com/" target="_blank" rel="noopener">Times Higher Education</a></td><td>University quality and rankings</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><p><strong>Tip:</strong> Study in Czechia lets you filter by field, degree level, language, location, tuition and study mode. Make it your first search source.</p></div>
+  </div></section>
+</div>
+
+<!-- ======================= A2 ======================= -->
+<div class="page" id="p-bachelor-universities" data-title="Popular Universities and Fields (Bachelor's)" data-group="study" data-parent="bachelor">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span><a href="#bachelor">Bachelor's</a><span>/</span>Universities and fields</div>
+    <h1>Popular universities and fields of study</h1>
+    <p>An overview of five major study areas, where to study them and what entrance exams to prepare for.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back" href="#bachelor">← Back to Bachelor's Studies</a>
+    <ul class="chips"><li><a href="#ba-med">Medicine</a></li><li><a href="#ba-eng">Engineering and IT</a></li><li><a href="#ba-econ">Economics and social sciences</a></li><li><a href="#ba-sci">Natural sciences</a></li><li><a href="#ba-agri">Agriculture</a></li></ul>
+
+    <div class="field" id="ba-med">
+      <img class="field-img" src="images/field-medicine.jpg" alt="Doctor in scrubs with a stethoscope" loading="lazy">
+      <h2>Medicine, pharmacy and healthcare</h2>
+      <h4>Fields of study</h4>
+      <div class="table-wrap"><table><thead><tr><th>English</th><th>Czech</th></tr></thead><tbody>
+        <tr><td>General Medicine</td><td>Všeobecné lékařství</td></tr>
+        <tr><td>Dentistry</td><td>Zubní lékařství</td></tr>
+        <tr><td>Pharmacy</td><td>Farmacie</td></tr>
+        <tr><td>Nursing</td><td>Všeobecné ošetřovatelství</td></tr>
+        <tr><td>Physiotherapy</td><td>Fyzioterapie</td></tr>
+        <tr><td>Nutrition therapy</td><td>Nutriční terapie</td></tr>
+        <tr><td>Medical laboratory science</td><td>Laboratorní diagnostika</td></tr>
+        <tr><td>Biomedical engineering</td><td>Biomedicínská technika</td></tr>
+      </tbody></table></div>
+      <h4>Universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>City</th><th>Website</th></tr></thead><tbody>
+        <tr><td>Charles University (UK)</td><td>Prague, Plzeň, Hradec Králové</td><td><a href="https://cuni.cz" target="_blank" rel="noopener">cuni.cz</a></td></tr>
+        <tr><td>Masaryk University (MUNI)</td><td>Brno</td><td><a href="https://muni.cz" target="_blank" rel="noopener">muni.cz</a></td></tr>
+        <tr><td>Palacký University (UPOL)</td><td>Olomouc</td><td><a href="https://upol.cz" target="_blank" rel="noopener">upol.cz</a></td></tr>
+        <tr><td>University of Ostrava (OU)</td><td>Ostrava</td><td><a href="https://osu.cz" target="_blank" rel="noopener">osu.cz</a></td></tr>
+        <tr><td>University of Veterinary Sciences Brno</td><td>Brno</td><td><a href="https://vfu.cz" target="_blank" rel="noopener">vfu.cz</a></td></tr>
+      </tbody></table></div>
+      <p><strong>Exam preparation:</strong> biology, chemistry, physics, interviews and subject-specific Czech or English, depending on the programme.</p>
+      <div class="note"><p><strong>Important:</strong> General Medicine typically lasts six years, and Dentistry and Pharmacy five years. They are integrated master's programmes, not ordinary bachelor's programmes.</p></div>
+    </div>
+
+    <div class="field" id="ba-eng">
+      <img class="field-img" src="images/field-engineering.jpg" alt="Student working on electronics in a lab" loading="lazy">
+      <h2>Engineering and information technology</h2>
+      <h4>Fields of study</h4>
+      <ul class="chips"><li>Information technology</li><li>Computer science</li><li>Software engineering</li><li>AI</li><li>Data science</li><li>Cybersecurity</li><li>Mechanical engineering</li><li>Electronics</li><li>Automation</li><li>Robotics</li><li>Civil engineering</li><li>Automotive engineering</li></ul>
+      <h4>Universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>Indicative strengths</th><th>Website</th></tr></thead><tbody>
+        <tr><td>Czech Technical University (ČVUT)</td><td>IT, engineering, civil engineering</td><td><a href="https://cvut.cz" target="_blank" rel="noopener">cvut.cz</a></td></tr>
+        <tr><td>Brno University of Technology (VUT)</td><td>Engineering, IT</td><td><a href="https://vut.cz" target="_blank" rel="noopener">vut.cz</a></td></tr>
+        <tr><td>Charles University</td><td>Mathematics, computer science</td><td><a href="https://mff.cuni.cz" target="_blank" rel="noopener">mff.cuni.cz</a></td></tr>
+        <tr><td>Masaryk University</td><td>Informatics, computer science</td><td><a href="https://fi.muni.cz" target="_blank" rel="noopener">fi.muni.cz</a></td></tr>
+        <tr><td>VŠB – Technical University of Ostrava</td><td>Engineering, industry</td><td><a href="https://vsb.cz" target="_blank" rel="noopener">vsb.cz</a></td></tr>
+        <tr><td>Technical University of Liberec</td><td>Mechanical engineering, materials, technology</td><td><a href="https://tul.cz" target="_blank" rel="noopener">tul.cz</a></td></tr>
+        <tr><td>University of West Bohemia</td><td>Electrical engineering, mechanical engineering, IT</td><td><a href="https://zcu.cz" target="_blank" rel="noopener">zcu.cz</a></td></tr>
+        <tr><td>University of Pardubice</td><td>Transport, engineering</td><td><a href="https://upce.cz" target="_blank" rel="noopener">upce.cz</a></td></tr>
+      </tbody></table></div>
+      <p><strong>Exam preparation:</strong> mathematics, logical reasoning, physics, and IT or programming if required. Some programmes may waive exams based on academic achievements or accepted test results.</p>
+    </div>
+
+    <div class="field" id="ba-econ">
+      <img class="field-img" src="images/field-economics.jpg" alt="Silhouettes of business people in front of a stock market chart" loading="lazy">
+      <h2>Economics, business and social sciences</h2>
+      <h4>Fields of study</h4>
+      <ul class="chips"><li>Economics</li><li>Finance</li><li>Accounting</li><li>Business administration</li><li>Marketing</li><li>International business</li><li>Logistics</li><li>Business analytics</li><li>International relations</li><li>Political science</li><li>Sociology</li><li>Communications</li><li>Psychology</li></ul>
+      <h4>Universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>Indicative strengths</th><th>Website</th></tr></thead><tbody>
+        <tr><td>Prague University of Economics and Business (VŠE)</td><td>Economics, finance, business</td><td><a href="https://vse.cz" target="_blank" rel="noopener">vse.cz</a></td></tr>
+        <tr><td>Charles University</td><td>Economics, politics, society, communications</td><td><a href="https://fsv.cuni.cz" target="_blank" rel="noopener">fsv.cuni.cz</a></td></tr>
+        <tr><td>Masaryk University</td><td>Economics, society, politics</td><td><a href="https://muni.cz" target="_blank" rel="noopener">muni.cz</a></td></tr>
+        <tr><td>Czech University of Life Sciences (ČZU)</td><td>Management, economics, business</td><td><a href="https://pef.czu.cz" target="_blank" rel="noopener">pef.czu.cz</a></td></tr>
+        <tr><td>Mendel University</td><td>Business, economics</td><td><a href="https://mendelu.cz" target="_blank" rel="noopener">mendelu.cz</a></td></tr>
+        <tr><td>Tomas Bata University</td><td>Marketing, management</td><td><a href="https://utb.cz" target="_blank" rel="noopener">utb.cz</a></td></tr>
+        <tr><td>University of New York in Prague</td><td>Business, psychology, communications</td><td><a href="https://unyp.cz" target="_blank" rel="noopener">unyp.cz</a></td></tr>
+        <tr><td>Anglo-American University</td><td>International relations, business</td><td><a href="https://aauni.edu" target="_blank" rel="noopener">aauni.edu</a></td></tr>
+        <tr><td>Metropolitan University Prague</td><td>International relations</td><td><a href="https://mup.cz" target="_blank" rel="noopener">mup.cz</a></td></tr>
+        <tr><td>Škoda Auto University</td><td>Logistics, industrial management</td><td><a href="https://savs.cz" target="_blank" rel="noopener">savs.cz</a></td></tr>
+      </tbody></table></div>
+      <p><strong>Exam preparation:</strong> mathematics, languages, social knowledge, analytical reasoning, essays and interviews, depending on the programme.</p>
+    </div>
+
+    <div class="field" id="ba-sci">
+      <img class="field-img" src="images/field-science.jpg" alt="Hands holding a young plant in soil with science symbols" loading="lazy">
+      <h2>Natural sciences</h2>
+      <h4>Fields of study</h4>
+      <ul class="chips"><li>Mathematics</li><li>Physics</li><li>Chemistry</li><li>Biology</li><li>Biotechnology</li><li>Environmental science</li><li>Geography</li><li>Geology</li><li>Materials science</li></ul>
+      <h4>Universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>Website</th></tr></thead><tbody>
+        <tr><td>University of Chemistry and Technology Prague (VŠCHT)</td><td><a href="https://vscht.cz" target="_blank" rel="noopener">vscht.cz</a></td></tr>
+        <tr><td>Charles University</td><td><a href="https://natur.cuni.cz" target="_blank" rel="noopener">natur.cuni.cz</a></td></tr>
+        <tr><td>Masaryk University</td><td><a href="https://sci.muni.cz" target="_blank" rel="noopener">sci.muni.cz</a></td></tr>
+        <tr><td>Palacký University</td><td><a href="https://upol.cz" target="_blank" rel="noopener">upol.cz</a></td></tr>
+        <tr><td>University of South Bohemia</td><td><a href="https://jcu.cz" target="_blank" rel="noopener">jcu.cz</a></td></tr>
+        <tr><td>University of Pardubice</td><td><a href="https://upce.cz" target="_blank" rel="noopener">upce.cz</a></td></tr>
+      </tbody></table></div>
+      <p><strong>Exam preparation:</strong> natural science subjects such as mathematics, physics, chemistry and biology.</p>
+    </div>
+
+    <div class="field" id="ba-agri">
+      <img class="field-img" src="images/field-agriculture.jpg" alt="Two researchers examining corn plants in a field" loading="lazy">
+      <h2>Agriculture and environment</h2>
+      <h4>Fields of study</h4>
+      <ul class="chips"><li>Agriculture</li><li>Forestry</li><li>Food technology</li><li>Environmental management</li><li>Sustainable development</li><li>Agricultural economics</li><li>Animal husbandry</li><li>Natural resource management</li></ul>
+      <h4>Universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>Website</th></tr></thead><tbody>
+        <tr><td>Czech University of Life Sciences Prague</td><td><a href="https://czu.cz" target="_blank" rel="noopener">czu.cz</a></td></tr>
+        <tr><td>Mendel University in Brno</td><td><a href="https://mendelu.cz" target="_blank" rel="noopener">mendelu.cz</a></td></tr>
+        <tr><td>University of South Bohemia</td><td><a href="https://jcu.cz" target="_blank" rel="noopener">jcu.cz</a></td></tr>
+      </tbody></table></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= A3 ======================= -->
+<div class="page" id="p-bachelor-exams" data-title="Entrance Examinations (Bachelor's)" data-group="study" data-parent="bachelor">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span><a href="#bachelor">Bachelor's</a><span>/</span>Entrance examinations</div>
+    <h1>Entrance examinations</h1>
+    <p>Understand admission methods, prepare with AI, find study materials and write a strong motivation letter.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back" href="#bachelor">← Back to Bachelor's Studies</a>
+    <ul class="chips"><li><a href="#ex-methods">Admission methods</a></li><li><a href="#ex-ai">Prepare with AI</a></li><li><a href="#bachelor-sources">Study materials</a></li><li><a href="#ex-letter">Motivation letters</a></li><li><a href="#ex-interview">Interviews</a></li><li><a href="#ex-essay">Social science essays</a></li></ul>
+
+    <h2 class="section-title" id="ex-methods">Admission methods explained</h2>
+    <div class="table-wrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+      <tr><td>Přijímací zkouška (entrance exam)</td><td>Entrance exam organised by the university</td></tr>
+      <tr><td>SCIO – OSP</td><td>General academic aptitude test</td></tr>
+      <tr><td>SCIO – ZSV</td><td>Social science knowledge test</td></tr>
+      <tr><td>SCIO – MAT</td><td>Mathematics test</td></tr>
+      <tr><td>TSP</td><td>Masaryk University academic aptitude test</td></tr>
+      <tr><td>Talentová zkouška (talent test)</td><td>Talent test</td></tr>
+      <tr><td>Motivační pohovor (motivation interview)</td><td>Motivation interview</td></tr>
+      <tr><td>Motivační dopis (motivation letter)</td><td>Motivation letter</td></tr>
+      <tr><td>Portfolio</td><td>Portfolio of creative work</td></tr>
+      <tr><td>Bez přijímací zkoušky (without an entrance exam)</td><td>Admission without an exam, or with an exam waiver</td></tr>
+    </tbody></table></div>
+    <div class="note warn"><p>Not all universities accept SCIO, and each faculty may set different tests, exam dates and score thresholds.</p></div>
+
+    <h2 class="section-title" id="ex-ai">Use AI to check university websites</h2>
+    <div class="prompt"><div class="label">Prompt 1 – Analyse entrance exam requirements <button class="copy">Copy prompt</button></div><div class="body">I want to apply for [programme name] at [university, faculty] for [academic year]. Website: [link]. Check the admission requirements, subjects, test structure, duration, scoring, exam waivers, preparation materials, sample tests and deadlines. Present the results in Vietnamese, keep the Czech terminology and cite official sources. Point out any information that has not been published.</div></div>
+    <div class="prompt"><div class="label">Prompt 2 – Exam preparation plan <button class="copy">Copy prompt</button></div><div class="body">I have [number of weeks] weeks before the entrance exam for [programme]. Here are sample tests and topics: [materials]. Analyse the test, identify the required knowledge and difficulty, and create a weekly schedule covering theory, exercises, subject-specific Czech vocabulary and practice tests.</div></div>
+    <div class="prompt"><div class="label">Prompt 3 – Generate a mock exam <button class="copy">Copy prompt</button></div><div class="body">Based on my sample exam, create a new mock exam with a similar structure, question types and difficulty. Do not copy the original word for word. Use Czech. Give the answers and explanations in Vietnamese only after I finish the test.</div></div>
+
+    <h2 class="section-title" id="bachelor-sources">Websites for preparation materials</h2>
+    <h3>Czech-language websites</h3>
+    <div class="table-wrap"><table><thead><tr><th>Source</th><th>Content</th><th>Cost</th></tr></thead><tbody>
+      <tr><td>Individual faculty websites</td><td>Sample tests, admission topics</td><td>Usually free</td></tr>
+      <tr><td><a href="https://www.scio.cz/" target="_blank" rel="noopener">SCIO</a></td><td>SCIO mock tests and preparation</td><td>Free / paid</td></tr>
+      <tr><td><a href="https://www.muni.cz/" target="_blank" rel="noopener">Masaryk University</a></td><td>TSP information and materials</td><td>Free materials available</td></tr>
+      <tr><td>Matematika.cz</td><td>Mathematics in Czech</td><td>Free</td></tr>
+      <tr><td><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">Khan Academy</a></td><td>Mathematics, science</td><td>Free</td></tr>
+      <tr><td><a href="https://www.umimeto.org/" target="_blank" rel="noopener">Umíme to</a></td><td>Exercises in Czech</td><td>Free / paid</td></tr>
+      <tr><td>Isibalo</td><td>Mathematics, physics and chemistry videos</td><td>Free / paid</td></tr>
+      <tr><td>ÚJOP UK</td><td>Czech language and preparatory courses</td><td>Mainly paid</td></tr>
+      <tr><td><a href="https://www.kosmas.cz/" target="_blank" rel="noopener">Kosmas</a></td><td>Exam preparation books</td><td>Paid</td></tr>
+      <tr><td><a href="https://www.knihydobrovsky.cz/" target="_blank" rel="noopener">Knihy Dobrovský</a></td><td>Textbooks, exam preparation</td><td>Paid</td></tr>
+      <tr><td>Trh knih</td><td>Second-hand books</td><td>Paid</td></tr>
+      <tr><td><a href="https://www.knihovny.cz/" target="_blank" rel="noopener">Knihovny.cz</a></td><td>Search Czech library books</td><td>Varies</td></tr>
+    </tbody></table></div>
+    <h3>English-language websites: specialist books, textbooks and literature (ebooks)</h3>
+    <div class="table-wrap"><table><thead><tr><th>Platform</th><th>Material type</th><th>Highlights and formats</th></tr></thead><tbody>
+      <tr><td><a href="https://openstax.org/" target="_blank" rel="noopener">OpenStax</a></td><td>University textbooks (economics, business, science, mathematics, psychology, etc.)</td><td>Openly licensed and 100% free, published by Rice University (USA); high-quality PDFs.</td></tr>
+      <tr><td><a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a></td><td>Classic English literature (public domain)</td><td>Over 70,000 titles in PDF, EPUB and Kindle formats, good for reading practice.</td></tr>
+      <tr><td><a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library (Internet Archive)</a></td><td>Academic books, reference books and literature</td><td>Borrow, read online or download millions of titles from libraries worldwide.</td></tr>
+      <tr><td><a href="https://www.bookbub.com/" target="_blank" rel="noopener">BookBub</a></td><td>Ebooks (fiction and non-fiction)</td><td>Daily list of free or heavily discounted titles from major publishers.</td></tr>
+    </tbody></table></div>
+    <h3>Scientific articles, research materials and theses</h3>
+    <div class="table-wrap"><table><thead><tr><th>Platform</th><th>Material type</th><th>Highlights and tips</th></tr></thead><tbody>
+      <tr><td><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a></td><td>Scientific articles, theses, academic books</td><td>The most popular academic search engine. Click [PDF] or [HTML] in the right-hand column for free downloads.</td></tr>
+      <tr><td>Ocean of Papers</td><td>Multidisciplinary scientific articles</td><td>Combines six major databases (OpenAlex, PubMed, arXiv, etc.) and provides legal PDF links without an account.</td></tr>
+      <tr><td><a href="https://unpaywall.org/" target="_blank" rel="noopener">Unpaywall</a> (browser extension)</td><td>Paywalled research articles</td><td>Scans the journal page and shows a green button when a legal free PDF exists.</td></tr>
+      <tr><td><a href="https://doaj.org/" target="_blank" rel="noopener">DOAJ</a></td><td>Open-access scientific journals</td><td>Directory of reputable peer-reviewed journals with free full texts.</td></tr>
+      <tr><td><a href="https://www.ssrn.com/" target="_blank" rel="noopener">SSRN</a> and <a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a></td><td>Research manuscripts (preprints)</td><td>SSRN: economics, law, business and society. arXiv: computer science, mathematics, physics and AI.</td></tr>
+      <tr><td><a href="https://www.researchgate.net/" target="_blank" rel="noopener">ResearchGate</a></td><td>Research papers, scientific publications</td><td>Social network for researchers: download PDFs uploaded by authors or message them to request papers.</td></tr>
+    </tbody></table></div>
+
+    <h2 class="section-title" id="ex-letter">Essay and motivation letter guidance</h2>
+    <p>First, know which type of text you are being asked for:</p>
+    <div class="table-wrap"><table><thead><tr><th>Writing type</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td>Motivation Letter</td><td>Explain why you chose the subject and university</td></tr>
+      <tr><td>Personal Statement</td><td>Present yourself, your experiences and aspirations</td></tr>
+      <tr><td>Academic Essay</td><td>Assess academic thinking and argumentation</td></tr>
+      <tr><td>Statement of Purpose</td><td>Present academic and career goals</td></tr>
+    </tbody></table></div>
+    <h3>Suggested motivation letter structure</h3>
+    <div class="table-wrap"><table><thead><tr><th>Paragraph</th><th>Content</th></tr></thead><tbody>
+      <tr><td>1. Introduction</td><td>Who are you and which programme are you applying for?</td></tr>
+      <tr><td>2. Academic background</td><td>Relevant educational background</td></tr>
+      <tr><td>3. Motivation</td><td>Why this field?</td></tr>
+      <tr><td>4. University fit</td><td>Why this particular university and programme?</td></tr>
+      <tr><td>5. Experiences</td><td>Relevant projects, activities and achievements</td></tr>
+      <tr><td>6. Future goals</td><td>Goals after graduation</td></tr>
+      <tr><td>7. Conclusion</td><td>Reaffirm your motivation and suitability</td></tr>
+    </tbody></table></div>
+    <div class="prompt"><div class="label">Motivation letter prompt <button class="copy">Copy prompt</button></div><div class="body">Act as an admissions specialist at [university]. Based on my personal information, experience and chosen programme, help me outline a motivation letter. Ask me questions if any information is missing. Do not invent achievements or experience. After I write my draft, assess its persuasiveness, relevance to the programme, structure and grammar.</div></div>
+    <details>
+      <summary>Read a sample academic motivation letter</summary>
+<div class="letter">[Your name]
+[Address]
+[Phone] · [Email]
+[Date]
+
+Dear Admission Committee,
+
+My name is [Name Redacted]. I'm a student from [Location Redacted], Vietnam. It is a great pleasure to share my experience and my sincere interest in enrolling in the Bachelor of Business Administration programme at Prague University of Economics and Business. I believe that studying at this top public university in the Czech Republic will be a great asset for my future career aspirations.
+
+During the COVID-19 lockdowns, my generation, [Generation Redacted], was considerably affected, especially in education and living standards. We witnessed how our parents' careers were interrupted by the stagnation of the global economy, and how people suffered from high inflation and the closure of small and large businesses. During those years, I joined an online entrepreneurship club at my high school to see whether I could bring about positive change for society. Through that club, I realised that the basic principles of business administration play a crucial role in keeping enterprises sustainable through difficult periods, and that this in turn strengthens the economy, political and social systems. This is why I decided to continue my higher education in this field. A Bachelor's degree in business administration will not only give me a solid educational foundation but also allow me to contribute to the development of society.
+
+Prague University of Economics and Business stands out to me for several reasons. First, I am highly impressed by the university's prestigious reputation in Central Europe, as well as its modern facilities, high-quality lectures and dedicated professors. Courses such as Economics, Mathematics for Economists, Management, Marketing, Principles of Business Strategy and Finance align perfectly with my educational goals. I am also excited about the opportunity to join an ERASMUS exchange or traineeship abroad during my studies, to gain practical experience, invaluable knowledge and a memorable journey in Europe.
+
+What I appreciate most is the university's international environment. Studying here, I would interact with students from many cultural backgrounds. This international community and these friendships would broaden my perspective and strengthen my ability to adapt to the business world in an era of globalisation.
+
+Finally, I am confident that studying at Prague University of Economics and Business will equip me with the skills, insights and networks I need to pursue my goal of becoming a business analyst. If admitted to the BBA programme, I will cherish the opportunity and work to improve myself every day to uphold the university's reputation. I am truly hopeful for my future at Prague University of Economics and Business.
+
+Sincerely,
+[Your name]</div>
+    </details>
+
+    <h2 class="section-title" id="ex-interview">Practise interviews with AI</h2>
+    <p>Interview questions usually fall into these categories:</p>
+    <div class="table-wrap"><table><thead><tr><th>Question category</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Self-introduction</td><td>Tell us about yourself.</td></tr>
+      <tr><td>Motivation</td><td>Why did you choose this programme?</td></tr>
+      <tr><td>Country choice</td><td>Why do you want to study in Czechia?</td></tr>
+      <tr><td>Subject knowledge</td><td>What is inflation and why does it occur?</td></tr>
+      <tr><td>Personal experience</td><td>Describe a challenge you have overcome.</td></tr>
+      <tr><td>Critical thinking</td><td>What are the advantages and risks of AI?</td></tr>
+      <tr><td>Career goals</td><td>Where do you see yourself in five years?</td></tr>
+    </tbody></table></div>
+    <div class="prompt"><div class="label">Mock interview prompt <button class="copy">Copy prompt</button></div><div class="body">Act as a lecturer on the admissions panel at [university], [programme]. Interview me in Czech or English, one question at a time. Ask critical follow-up questions based on my answers. After ten questions, rate my knowledge, reasoning, expression, grammar and fit with the programme on a ten-point scale.</div></div>
+
+    <h2 class="section-title" id="ex-essay">How to write essays for social science subjects</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Part 1</span><h3>Introduction: a three-step formula</h3><ul>
+        <li><strong>Broad context (hook):</strong> state a general reality in modern society, e.g. "Technology is changing how businesses operate…"</li>
+        <li><strong>Narrow the issue:</strong> show why the topic matters or how it has a direct impact.</li>
+        <li><strong>Thesis statement:</strong> say which aspects the essay will analyse, e.g. "This essay will explain the key ways technology is shaping businesses…"</li></ul></div>
+      <div class="card"><span class="tag">Part 2</span><h3>Body paragraphs: use P-E-E-L</h3><p class="muted" style="font-size:.93rem">If the essay is published online, divide it with subheadings (e.g. Improving Productivity, Better Communication).</p><ul>
+        <li><strong>Point:</strong> the first sentence states the main idea.</li>
+        <li><strong>Explanation:</strong> analyse how or why it happens (AI, automation, big data…).</li>
+        <li><strong>Evidence/Example:</strong> real business examples, figures or studies (e.g. Japan's Spread robotic farm, Netflix's recommendation system, Airbnb/Uber strategies).</li>
+        <li><strong>Link:</strong> explain the point's significance to the whole essay.</li></ul></div>
+      <div class="card"><span class="tag">Part 3</span><h3>Counter-arguments and challenges</h3><ul>
+        <li>For depth and objectivity, always address downsides or barriers (e.g. a "Challenges and Opportunities" section on data security risks and job losses).</li>
+        <li>Then propose broad solutions (e.g. investing in cybersecurity and retraining employees).</li></ul></div>
+      <div class="card"><span class="tag">Part 4</span><h3>Conclusion</h3><ul>
+        <li><strong>Summarise:</strong> restate the key arguments in different words.</li>
+        <li><strong>Reaffirm your position:</strong> weigh challenges against opportunities, emphasising the greater opportunities.</li>
+        <li><strong>Take-away message:</strong> end with a forward-looking sentence that leaves a lasting impression.</li></ul></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= A4 ======================= -->
+<div class="page" id="p-documents" data-title="Required Application Documents" data-group="study" data-parent="auto">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span>Application documents</div>
+    <h1>Required application documents</h1>
+    <p>Tick off each document as you prepare it. Requirements vary, so always check your faculty's admission page.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back js-back" href="#bachelor">← Back to Bachelor's Studies</a>
+    <div class="grid g3">
+      <div class="card"><h3>Personal documents</h3><ul class="checklist">
+        <li><label><input type="checkbox"><span>Valid passport</span></label></li>
+        <li><label><input type="checkbox"><span>Czech residence documents (if applicable)</span></label></li></ul></div>
+      <div class="card"><h3>Academic documents</h3><ul class="checklist">
+        <li><label><input type="checkbox"><span>High school / university diploma</span></label></li>
+        <li><label><input type="checkbox"><span>High school / university transcript</span></label></li>
+        <li><label><input type="checkbox"><span>Confirmation of teaching hours per subject (if required)</span></label></li>
+        <li><label><input type="checkbox"><span>Certified translations, as required</span></label></li>
+        <li><label><input type="checkbox"><span>Recognition of foreign qualifications (if required) – <a href="#recognition">see guide</a></span></label></li></ul></div>
+      <div class="card"><h3>Admission documents</h3><ul class="checklist">
+        <li><label><input type="checkbox"><span>Online application (E-přihláška)</span></label></li>
+        <li><label><input type="checkbox"><span>Confirmation of application fee payment</span></label></li>
+        <li><label><input type="checkbox"><span>Czech or English language certificate (if required)</span></label></li>
+        <li><label><input type="checkbox"><span>CV (if required)</span></label></li>
+        <li><label><input type="checkbox"><span>Motivation letter (if required)</span></label></li>
+        <li><label><input type="checkbox"><span>Recommendation letter (if required)</span></label></li>
+        <li><label><input type="checkbox"><span>Portfolio or relevant exam results (if required)</span></label></li></ul></div>
+    </div>
+    <h2 class="section-title">Language certificates</h2>
+    <div class="table-wrap"><table><thead><tr><th>Certificate</th><th>Language</th><th>Notes</th></tr></thead><tbody>
+      <tr><td>CCE</td><td>Czech</td><td>Check which level the university accepts</td></tr>
+      <tr><td>Internal Czech language exam</td><td>Czech</td><td>Organised by some universities</td></tr>
+      <tr><td>IELTS Academic</td><td>English</td><td>Required score depends on the programme</td></tr>
+      <tr><td>TOEFL iBT</td><td>English</td><td>Required score depends on the programme</td></tr>
+      <tr><td>Cambridge English</td><td>English</td><td>Acceptance depends on the university</td></tr>
+      <tr><td>Confirmation of English-medium studies</td><td>English</td><td>May be accepted</td></tr>
+    </tbody></table></div>
+  </div></section>
+</div>
+
+<!-- ======================= A5 ======================= -->
+<div class="page" id="p-contact-admissions" data-title="Contacting the Admissions Office" data-group="study" data-parent="auto">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span>Contacting admissions</div>
+    <h1>How to contact the admissions office</h1>
+    <p>Know which office to write to, use our ready-made emails, and let AI help you write and polish your own.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back js-back" href="#bachelor">← Back to Bachelor's Studies</a>
+    <h2>Which office should you contact?</h2>
+    <div class="table-wrap"><table><thead><tr><th>Department</th><th>What to ask about</th></tr></thead><tbody>
+      <tr><td>Studijní oddělení (Study Department)</td><td>Documents, study conditions, admissions</td></tr>
+      <tr><td>Admissions Office</td><td>Applications and admissions</td></tr>
+      <tr><td>International Office</td><td>International students, exchange programmes</td></tr>
+      <tr><td>Erasmus Coordinator</td><td>Erasmus and international internships</td></tr>
+      <tr><td>Programme Coordinator</td><td>Programme content</td></tr>
+      <tr><td>Ubytovací kancelář (Accommodation Office)</td><td>Dormitories</td></tr>
+      <tr><td>Centrum jazykové přípravy (Language Centre)</td><td>Language courses and certificates</td></tr>
+    </tbody></table></div>
+
+    <h2 class="section-title">Ready-made enquiry emails</h2>
+    <div class="prompt"><div class="label">Admission enquiry email – English <button class="copy">Copy email</button></div><div class="body">Dear Admissions Office,
+
+My name is [Full Name], and I am a prospective student from Vietnam interested in applying for the Bachelor's/Master's programme in [Programme Name] for the academic year 2027/2028.
+
+I would appreciate your help in clarifying the following questions:
+
+1. What are the admission requirements for applicants with a Vietnamese high school diploma?
+2. Which language certificates are accepted?
+3. Is an entrance examination required, and where can I find sample tests or recommended study materials?
+4. Is it possible to have my previous education assessed directly by the university?
+5. What are the relevant application and document submission deadlines?
+
+Thank you very much for your time and assistance.
+
+Kind regards,
+[Full Name]</div></div>
+    <div class="prompt"><div class="label">Admission enquiry email – Czech <button class="copy">Copy email</button></div><div class="body" lang="cs">Dobrý den,
+
+jmenuji se [jméno a příjmení] a pocházím z Vietnamu. Mám zájem o bakalářský/magisterský studijní program [název programu] v akademickém roce 2027/2028.
+
+Rád/a bych se informoval/a o následujících záležitostech:
+
+1. Jaké jsou podmínky přijetí pro uchazeče se středoškolským vzděláním získaným ve Vietnamu?
+2. Jaké jazykové certifikáty univerzita akceptuje?
+3. Je nutné absolvovat přijímací zkoušku? Jsou k dispozici vzorové testy nebo doporučené studijní materiály?
+4. Je možné posoudit zahraniční středoškolské vzdělání přímo v rámci přijímacího řízení?
+5. Jaké jsou termíny pro podání přihlášky a doložení požadovaných dokumentů?
+
+Předem Vám děkuji za odpověď a Váš čas.
+
+S pozdravem
+[Jméno a příjmení]</div></div>
+
+    <h2 class="section-title">Use AI to draft emails</h2>
+    <div class="prompt"><div class="label">General prompt template (all situations) <button class="copy">Copy prompt</button></div><div class="body">Act as an experienced study abroad consultant. Write a formal, polite and concise English email to the Admissions Office of [University name] in [Country, e.g. Czechia].
+
+- Sender information: My name is [Your name], I am Vietnamese and preparing an application for [Programme and degree level, e.g. Bachelor of Business Administration] for [Season/Year, e.g. Fall 2027].
+- Email purpose: [Clearly state the reason for writing – choose one of the scenarios below].
+- Tone: Professional, direct and clearly structured (an engaging subject line, greeting, short body paragraphs and thanks). Avoid unnecessarily elaborate wording.</div></div>
+    <h3>Scenarios to choose from</h3>
+    <ul>
+      <li><strong>Scenario A:</strong> Ask about admission requirements, qualifications and English certificates</li>
+      <li><strong>Scenario B:</strong> Ask about deadlines, tuition and scholarships</li>
+      <li><strong>Scenario C:</strong> Ask about your application status (follow-up after submission)</li>
+      <li><strong>Scenario D:</strong> Request an extension to submit supplementary documents (temporary diploma or certificate)</li>
+      <li><strong>Scenario E:</strong> Ask about interview procedures or online entrance exams</li>
+    </ul>
+    <div class="prompt"><div class="label">Advanced: ask AI to review your own email <button class="copy">Copy prompt</button></div><div class="body">Below is my draft email to the admissions office of a European university. Please:
+1. Correct all grammar, spelling and unnatural wording.
+2. Make the tone more formal, polite and professional, following international academic communication standards.
+3. Keep the original meaning and keep the email concise and readable.
+4. Briefly explain the important changes in Vietnamese so I can learn.
+
+My draft email: [Paste your draft here]</div></div>
+  </div></section>
+</div>
+
+<!-- ======================= A6 ======================= -->
+<div class="page" id="p-erasmus" data-title="Erasmus+ Opportunities" data-group="study" data-parent="auto">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span>Erasmus+</div>
+    <h1>Erasmus+ opportunities</h1>
+    <p>Study exchanges and internships abroad while enrolled at a Czech university.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back js-back" href="#bachelor">← Back to Bachelor's Studies</a>
+    <h2>What is Erasmus+?</h2>
+    <p>Erasmus+ is an EU programme that supports international study, exchanges and internships.</p>
+    <div class="note"><p><strong>Can Vietnamese students take part?</strong> Yes. Vietnamese students enrolled at a Czech university may participate if they meet the programme's and university's requirements. Vietnamese nationality alone does not make you ineligible.</p></div>
+    <h2 class="section-title">Participation formats</h2>
+    <div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Erasmus Study</th><th>Erasmus Traineeship</th></tr></thead><tbody>
+      <tr><td>Purpose</td><td>Study exchange</td><td>International internship</td></tr>
+      <tr><td>Location</td><td>Partner university</td><td>Eligible company or organisation</td></tr>
+      <tr><td>Typical long-term duration</td><td>2–12 months</td><td>2–12 months</td></tr>
+      <tr><td>Financial support</td><td>May be awarded</td><td>May be awarded</td></tr>
+      <tr><td>Recognition of results</td><td>Credits according to agreement</td><td>According to rules and agreement</td></tr>
+      <tr><td>Application</td><td>Through your home university</td><td>Through your home university</td></tr>
+    </tbody></table></div>
+    <h2 class="section-title">Application process</h2>
+    <ol class="steps">
+      <li>Check partner universities and application deadlines at your home university.</li>
+      <li>Compare countries, courses, living costs and language requirements.</li>
+      <li>Prepare your CV, transcript, motivation letter and language certificates as required.</li>
+      <li>Take part in the internal selection or interviews.</li>
+      <li>Receive a nomination from your university and apply to the host institution.</li>
+      <li>Complete the Learning Agreement or Traineeship Agreement.</li>
+      <li>Sign the grant agreement and arrange residence documents, accommodation and insurance.</li>
+      <li>Take part, then complete the recognition paperwork when you return.</li>
+    </ol>
+    <h2 class="section-title">Information sources</h2>
+    <div class="table-wrap"><table><thead><tr><th>Website</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td><a href="https://erasmus-plus.ec.europa.eu/" target="_blank" rel="noopener">Erasmus+</a></td><td>Official EU information</td></tr>
+      <tr><td><a href="https://www.dzs.cz/" target="_blank" rel="noopener">DZS</a></td><td>Exchange programmes supported by Czechia</td></tr>
+      <tr><td><a href="https://erasmusintern.org/" target="_blank" rel="noopener">Erasmus Intern</a></td><td>Find internship opportunities</td></tr>
+      <tr><td><a href="https://www.esn.org/" target="_blank" rel="noopener">ESN</a></td><td>Exchange student community</td></tr>
+      <tr><td><a href="https://www.ceepus.info/" target="_blank" rel="noopener">CEEPUS</a></td><td>Central European exchange programme</td></tr>
+      <tr><td><a href="https://www.studyin.cz/" target="_blank" rel="noopener">Study in Czechia</a></td><td>Overview of exchange opportunities</td></tr>
+    </tbody></table></div>
+  </div></section>
+</div>
+
+<!-- ======================= MASTER ======================= -->
+<div class="page" id="p-master" data-title="Master's Studies" data-group="study">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#study">Study</a><span>/</span>Master's</div>
+    <h1>Master's Studies</h1>
+    <p>Understand the Czech master's system, then find, apply for and prepare for the right programme.</p>
+  </div></div>
+  <section class="block"><div class="container">
+    <h2>Guides for master's applicants</h2>
+    <div class="grid g3" style="margin-bottom:56px">
+      <a class="card" href="#master-ai"><div class="icon">B1</div><h3>Find a programme with AI</h3><p>Define your goals and generate a personalised AI search prompt.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#master-universities"><div class="icon">B2</div><h3>Popular universities and fields</h3><p>Specialisations and representative universities in six study areas.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#master-admissions"><div class="icon">B3</div><h3>Entrance examinations</h3><p>Admission methods, preparation, Statement of Purpose, CVs, recommendations and interviews.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#documents" data-from="master"><div class="icon">A4</div><h3>Required application documents</h3><p>An interactive checklist and accepted language certificates.</p><span class="more">Open checklist →</span></a>
+      <a class="card" href="#contact-admissions" data-from="master"><div class="icon">A5</div><h3>Contacting the admissions office</h3><p>Enquiry emails in English and Czech, plus AI prompts.</p><span class="more">Open guide →</span></a>
+      <a class="card" href="#erasmus" data-from="master"><div class="icon">A6</div><h3>Erasmus+ opportunities</h3><p>Exchanges and internships abroad during your studies.</p><span class="more">Open guide →</span></a>
+    </div>
+    <div class="narrow" style="margin:0 auto">
+    <h2>Understanding the Czech master's degree system</h2>
+    <h3>Degree types</h3>
+    <div class="table-wrap"><table><thead><tr><th>Degree</th><th>Meaning</th><th>Common fields</th></tr></thead><tbody>
+      <tr><td>Ing.</td><td>Inženýr</td><td>Economics, finance, engineering, agriculture</td></tr>
+      <tr><td>Mgr.</td><td>Magistr</td><td>Social sciences, natural sciences, education, law</td></tr>
+      <tr><td>Ing. arch.</td><td>Inženýr architekt</td><td>Architecture</td></tr>
+      <tr><td>MgA.</td><td>Magistr umění</td><td>Arts</td></tr>
+      <tr><td>MUDr.</td><td>Medicinae universae doctor</td><td>General Medicine</td></tr>
+      <tr><td>MDDr.</td><td>Medicinae dentium doctor</td><td>Dentistry</td></tr>
+      <tr><td>MVDr.</td><td>Medicinae veterinariae doctor</td><td>Veterinary Medicine</td></tr>
+      <tr><td>MBA</td><td>Master of Business Administration</td><td>Professional business administration</td></tr>
+    </tbody></table></div>
+    <div class="note warn"><p>An <strong>MBA</strong> is not automatically equivalent to an academic master's degree recognised in the Czech higher education system. Admission to an MBA usually requires management experience and an ambition to serve on a board of directors or own a business.</p></div>
+    <div class="note"><p>Medical, dental and veterinary degrees are generally integrated long-cycle programmes.</p></div>
+    <h3 class="section-title">Modes of master's study</h3>
+    <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Characteristics</th></tr></thead><tbody>
+      <tr><td>Navazující magisterské studium</td><td>Follow-up master's after a bachelor's degree, usually 1–3 years</td></tr>
+      <tr><td>Dlouhé magisterské studium</td><td>Integrated master's degree, usually 4–6 years</td></tr>
+      <tr><td>Prezenční studium</td><td>Full-time study</td></tr>
+      <tr><td>Kombinované studium</td><td>Combined study, suitable for some working professionals</td></tr>
+      <tr><td>Distanční studium</td><td>Distance learning, if offered by the programme</td></tr>
+      <tr><td>Double Degree</td><td>May award two degrees from partner universities</td></tr>
+      <tr><td>Joint Degree</td><td>A joint degree from participating universities</td></tr>
+      <tr><td>Erasmus Mundus</td><td>International master's programme involving several universities</td></tr>
+    </tbody></table></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= B1 ======================= -->
+<div class="page" id="p-master-ai" data-title="Find a Master's Programme with AI" data-group="study" data-parent="master">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span><a href="#master">Master's</a><span>/</span>Find a programme with AI</div>
+    <h1>Find your master's programme</h1>
+    <p>Clarify why you want a master's degree, then generate a personalised AI prompt to compare programmes.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back" href="#master">← Back to Master's Studies</a>
+    <h2>Identify your master's study objectives</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Career development</h3><p>Deepen your expertise and move into management roles or jobs that require higher qualifications.</p></div>
+      <div class="card"><h3>Career change</h3><p>Move from economics to data analytics, from engineering to management, or into another related field.</p></div>
+      <div class="card"><h3>Academic research</h3><p>Develop research skills and prepare for doctoral studies.</p></div>
+      <div class="card"><h3>International career</h3><p>Look for Double Degree, Erasmus Mundus or international internship opportunities.</p></div>
+    </div>
+    <h2 class="section-title">AI master's programme finder</h2>
+    <p>Fill in your details and copy the generated prompt into ChatGPT or another AI tool.</p>
+    <form class="card gen" id="gen-ma" onsubmit="return false">
+      <div><label for="ma-ba">Bachelor's field</label><input id="ma-ba" placeholder="e.g. Economics and business administration"></div>
+      <div><label for="ma-field">Desired master's field</label><input id="ma-field" placeholder="e.g. Business Analytics"></div>
+      <div><label for="ma-lang">Language of instruction</label><select id="ma-lang"><option>English</option><option>Czech</option><option>Czech or English</option></select></div>
+      <div><label for="ma-city">Location</label><input id="ma-city" placeholder="e.g. Anywhere in Czechia"></div>
+      <div><label for="ma-goal">Goal</label><select id="ma-goal"><option>Career development</option><option>Career change</option><option>Academic research</option><option>International career</option></select></div>
+      <div><label for="ma-budget">Budget</label><input id="ma-budget" placeholder="e.g. Prefer low tuition and scholarships"></div>
+      <div><label for="ma-year">Admission year</label><input id="ma-year" placeholder="e.g. 2027/2028"></div>
+      <div class="full"><label for="ma-extra">GPA, certificates, experience, completed courses and research interests</label><textarea id="ma-extra" placeholder="e.g. GPA 3.4/4, IELTS 7.0, 1 year as a data intern, interested in supply chain analytics…"></textarea></div>
+    </form>
+    <div class="prompt"><div class="label">Your personalised prompt <button class="copy" data-copy="#ma-out">Copy prompt</button></div><div class="body" id="ma-out"></div></div>
+    <div class="note warn"><p>AI can be wrong about deadlines, tuition and requirements. Always confirm on the faculty's official admissions page. <a href="#bachelor-ai" style="font-weight:600">See official search websites →</a></p></div>
+  </div></section>
+</div>
+
+<!-- ======================= B2 ======================= -->
+<div class="page" id="p-master-universities" data-title="Popular Universities and Fields (Master's)" data-group="study" data-parent="master">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span><a href="#master">Master's</a><span>/</span>Universities and fields</div>
+    <h1>Master's fields and universities</h1>
+    <p>Specialisations, representative universities and the entry knowledge to review in six study areas.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back" href="#master">← Back to Master's Studies</a>
+    <ul class="chips"><li><a href="#ma-econ">Economics and business</a></li><li><a href="#ma-eng">Engineering and IT</a></li><li><a href="#ma-soc">Social sciences</a></li><li><a href="#ma-sci">Natural sciences</a></li><li><a href="#ma-med">Health sciences</a></li><li><a href="#ma-agri">Agriculture and sustainability</a></li></ul>
+
+    <div class="field" id="ma-econ">
+      <h2>Economics, finance and business administration</h2>
+      <h4>Specialisations</h4>
+      <ul class="chips"><li>Finance</li><li>Accounting and Auditing</li><li>Economics</li><li>International Business</li><li>International Management</li><li>Business Analytics</li><li>Supply Chain Management</li><li>Logistics</li><li>Marketing Management</li><li>Project Management</li><li>Corporate Finance</li><li>Entrepreneurship</li><li>Sustainability Management</li></ul>
+      <h4>Representative universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>Fields to explore</th></tr></thead><tbody>
+        <tr><td>Prague University of Economics and Business – VŠE</td><td>Finance, business, management, data analytics</td></tr>
+        <tr><td>Charles University – UK</td><td>Economics, finance, econometrics</td></tr>
+        <tr><td>Masaryk University – MUNI</td><td>Economics, finance, management</td></tr>
+        <tr><td>Czech University of Life Sciences – ČZU</td><td>Economics, management, business</td></tr>
+        <tr><td>Mendel University – MENDELU</td><td>Economics, management</td></tr>
+        <tr><td>Škoda Auto University</td><td>Logistics, industrial management</td></tr>
+        <tr><td>University of Pardubice</td><td>Economics, management, transport</td></tr>
+        <tr><td>Tomas Bata University</td><td>Marketing, finance, management</td></tr>
+      </tbody></table></div>
+      <p><strong>Entry knowledge to review:</strong> microeconomics, macroeconomics, finance, accounting, statistics, economic mathematics, econometrics and business management.</p>
+    </div>
+
+    <div class="field" id="ma-eng">
+      <h2>Engineering and information technology</h2>
+      <h4>Specialisations</h4>
+      <ul class="chips"><li>Computer Science</li><li>Artificial Intelligence</li><li>Data Science</li><li>Cybersecurity</li><li>Software Engineering</li><li>Robotics</li><li>Mechanical Engineering</li><li>Electrical Engineering</li><li>Automotive Engineering</li><li>Civil Engineering</li><li>Industrial Engineering</li><li>Automation</li><li>Energy Engineering</li></ul>
+      <h4>Universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>Website</th></tr></thead><tbody>
+        <tr><td>Czech Technical University</td><td><a href="https://cvut.cz" target="_blank" rel="noopener">cvut.cz</a></td></tr>
+        <tr><td>Brno University of Technology</td><td><a href="https://vut.cz" target="_blank" rel="noopener">vut.cz</a></td></tr>
+        <tr><td>Charles University – Faculty of Mathematics and Physics</td><td><a href="https://mff.cuni.cz" target="_blank" rel="noopener">mff.cuni.cz</a></td></tr>
+        <tr><td>Masaryk University – Faculty of Informatics</td><td><a href="https://fi.muni.cz" target="_blank" rel="noopener">fi.muni.cz</a></td></tr>
+        <tr><td>VŠB – Technical University of Ostrava</td><td><a href="https://vsb.cz" target="_blank" rel="noopener">vsb.cz</a></td></tr>
+        <tr><td>Technical University of Liberec</td><td><a href="https://tul.cz" target="_blank" rel="noopener">tul.cz</a></td></tr>
+        <tr><td>University of West Bohemia</td><td><a href="https://zcu.cz" target="_blank" rel="noopener">zcu.cz</a></td></tr>
+        <tr><td>University of Pardubice</td><td><a href="https://upce.cz" target="_blank" rel="noopener">upce.cz</a></td></tr>
+      </tbody></table></div>
+      <p><strong>Entry knowledge:</strong> linear algebra, calculus, probability, algorithms, programming, databases and technical knowledge depending on the specialisation.</p>
+    </div>
+
+    <div class="field" id="ma-soc">
+      <h2>Social sciences, politics and communications</h2>
+      <h4>Specialisations</h4>
+      <ul class="chips"><li>International Relations</li><li>Political Science</li><li>European Studies</li><li>Public Policy</li><li>Sociology</li><li>Psychology</li><li>Media Studies</li><li>Journalism</li><li>Development Studies</li><li>Security Studies</li><li>International Development</li></ul>
+      <h4>Universities</h4>
+      <div class="table-wrap"><table><thead><tr><th>University</th><th>Fields to explore</th></tr></thead><tbody>
+        <tr><td>Charles University</td><td>Politics, society, communications</td></tr>
+        <tr><td>Masaryk University</td><td>International relations, politics, society</td></tr>
+        <tr><td>Palacký University</td><td>Social sciences, international development</td></tr>
+        <tr><td>Metropolitan University Prague</td><td>International relations, regional studies</td></tr>
+        <tr><td>Anglo-American University</td><td>International relations, policy</td></tr>
+        <tr><td>University of New York in Prague</td><td>Psychology, management, communications</td></tr>
+      </tbody></table></div>
+      <p><strong>Admission methods:</strong> academic essays, interviews, social knowledge, case analysis, research methods and reasoning ability.</p>
+    </div>
+
+    <div class="field" id="ma-sci">
+      <h2>Natural sciences</h2>
+      <h4>Specialisations</h4>
+      <ul class="chips"><li>Mathematics</li><li>Applied Mathematics</li><li>Physics</li><li>Chemistry</li><li>Biotechnology</li><li>Molecular Biology</li><li>Bioinformatics</li><li>Environmental Science</li><li>Materials Science</li></ul>
+      <p><strong>Representative universities:</strong> Charles University, Masaryk University, University of Chemistry and Technology Prague, Palacký University and University of South Bohemia.</p>
+    </div>
+
+    <div class="field" id="ma-med">
+      <h2>Medicine, pharmacy and health sciences</h2>
+      <h4>Fields to explore</h4>
+      <ul class="chips"><li>Public Health</li><li>Biomedical Engineering</li><li>Biomedical Sciences</li><li>Healthcare Management</li><li>Nutrition</li><li>Physiotherapy</li><li>Nursing</li><li>Pharmaceutical Sciences</li></ul>
+      <p><strong>Representative universities:</strong> Charles University, Masaryk University, Palacký University, Czech Technical University and University of Ostrava.</p>
+    </div>
+
+    <div class="field" id="ma-agri">
+      <h2>Agriculture, environment and sustainable development</h2>
+      <h4>Specialisations</h4>
+      <ul class="chips"><li>Agricultural Economics</li><li>Food Technology</li><li>Environmental Management</li><li>Sustainable Development</li><li>Forestry</li><li>Climate Change</li><li>Natural Resource Management</li><li>International Development</li></ul>
+      <p><strong>Universities:</strong> Czech University of Life Sciences, Mendel University, University of South Bohemia and University of Chemistry and Technology.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= B3 ======================= -->
+<div class="page" id="p-master-admissions" data-title="Master's Entrance Examinations" data-group="study" data-parent="master">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#study">Study</a><span>/</span><a href="#master">Master's</a><span>/</span>Entrance examinations</div>
+    <h1>Master's admissions and entrance exams</h1>
+    <p>Admission methods, preparation topics, application writing, recommendation letters and interview practice.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <a class="back" href="#master">← Back to Master's Studies</a>
+    <h2>Common admission methods</h2>
+    <div class="table-wrap"><table><thead><tr><th>Method</th><th>What it involves</th></tr></thead><tbody>
+      <tr><td>Entrance Examination</td><td>Subject knowledge exam</td></tr>
+      <tr><td>Academic Assessment</td><td>Assessment of transcripts and academic background</td></tr>
+      <tr><td>Admission Interview</td><td>Admission interview</td></tr>
+      <tr><td>Motivation Letter</td><td>Motivation letter</td></tr>
+      <tr><td>Statement of Purpose</td><td>Academic and career goals</td></tr>
+      <tr><td>Research Proposal</td><td>Research proposal, if required</td></tr>
+      <tr><td>Academic Essay</td><td>Academic essay</td></tr>
+      <tr><td>Portfolio</td><td>Project portfolio, creative work</td></tr>
+      <tr><td>GMAT/GRE</td><td>Standardised test, if required by the programme</td></tr>
+      <tr><td>Case Study</td><td>Case analysis</td></tr>
+      <tr><td>Language Certificate</td><td>Language certificate</td></tr>
+      <tr><td>Admission without examination</td><td>Admission without an exam</td></tr>
+    </tbody></table></div>
+
+    <h2 class="section-title">Preparation topics by field</h2>
+    <div class="table-wrap"><table><thead><tr><th>Master's field</th><th>Indicative knowledge</th></tr></thead><tbody>
+      <tr><td>Economics</td><td>Microeconomics, Macroeconomics, Econometrics</td></tr>
+      <tr><td>Finance</td><td>Corporate Finance, Accounting, Statistics</td></tr>
+      <tr><td>Management</td><td>Strategy, Marketing, Organisational Behaviour</td></tr>
+      <tr><td>Business Analytics</td><td>Statistics, SQL, Python, Mathematics</td></tr>
+      <tr><td>Supply Chain</td><td>Operations Management, Logistics, Optimisation</td></tr>
+      <tr><td>International Relations</td><td>Political Theory, International Economics</td></tr>
+      <tr><td>Public Policy</td><td>Economics, Policy Analysis, Research Methods</td></tr>
+      <tr><td>Computer Science</td><td>Algorithms, Programming, Data Structures</td></tr>
+      <tr><td>Artificial Intelligence</td><td>Linear Algebra, Probability, Machine Learning</td></tr>
+      <tr><td>Engineering</td><td>Mathematics and specialist technical knowledge</td></tr>
+    </tbody></table></div>
+
+    <h2 class="section-title">Use AI to analyse admission requirements</h2>
+    <div class="prompt"><div class="label">Prompt 01 – Check your eligibility <button class="copy">Copy prompt</button></div><div class="body">I have completed (or am about to complete) a bachelor's degree in [field] at [university]. I want to apply for the master's programme [programme name].
+
+Here are my transcript, my course list and the official admissions link.
+
+Compare my academic background with the admission requirements. Identify missing knowledge, the requirements I already meet, and those I should confirm with the admissions office. Do not speculate about my chances of admission.</div></div>
+    <div class="prompt"><div class="label">Prompt 02 – Prepare for subject knowledge exams <button class="copy">Copy prompt</button></div><div class="body">Act as a lecturer responsible for the master's entrance exam in [field]. Based on the sample tests and the official topic list, create an eight-week preparation plan.
+
+Divide the content by topic, explain the theory, and create practice exercises and mock exams. Assess my weak areas after each week.</div></div>
+
+    <h2 class="section-title">Study and exam preparation resources</h2>
+    <div class="table-wrap"><table><thead><tr><th>Source</th><th>Content</th></tr></thead><tbody>
+      <tr><td>Individual faculty websites</td><td>Sample exams, topic lists</td></tr>
+      <tr><td><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OpenCourseWare</a></td><td>Economics, engineering, mathematics, IT</td></tr>
+      <tr><td><a href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera</a></td><td>Specialist courses</td></tr>
+      <tr><td><a href="https://www.edx.org/" target="_blank" rel="noopener">edX</a></td><td>International university courses</td></tr>
+      <tr><td><a href="https://openstax.org/" target="_blank" rel="noopener">OpenStax</a></td><td>Free textbooks</td></tr>
+      <tr><td><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">Khan Academy</a></td><td>Mathematics, statistics, economics</td></tr>
+      <tr><td><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a></td><td>Research articles</td></tr>
+      <tr><td><a href="https://www.ssrn.com/" target="_blank" rel="noopener">SSRN</a></td><td>Economics, finance and social research</td></tr>
+      <tr><td><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a></td><td>Mathematics, physics, IT</td></tr>
+      <tr><td><a href="https://theses.cz/" target="_blank" rel="noopener">Theses.cz</a></td><td>Search theses in Czechia</td></tr>
+      <tr><td><a href="https://www.knihovny.cz/" target="_blank" rel="noopener">Knihovny.cz</a></td><td>Search library resources</td></tr>
+    </tbody></table></div>
+
+    <h2 class="section-title">Writing a Statement of Purpose and motivation letter</h2>
+    <p>For master's studies, your essays should show the connection between your bachelor's education, your practical experience and your career goals.</p>
+    <h3>Statement of Purpose structure</h3>
+    <ol class="steps">
+      <li><strong>Academic background</strong> – your bachelor's field, the knowledge you gained and relevant courses.</li>
+      <li><strong>Academic interests</strong> – specialist fields you want to explore further.</li>
+      <li><strong>Professional experience</strong> – work experience, internships, projects and achievements.</li>
+      <li><strong>Why this programme?</strong> – the fit with its courses, lecturers and educational focus.</li>
+      <li><strong>Career objectives</strong> – your career goals for the next three to five years.</li>
+      <li><strong>Your contribution</strong> – the knowledge, experience and values you bring to the academic community.</li>
+    </ol>
+
+    <h2 class="section-title">Academic CV vs professional CV</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Research-oriented path</span><h3>Academic CV</h3><ul><li>Education</li><li>Research interests</li><li>Bachelor's thesis</li><li>Publications and projects</li><li>Research skills</li><li>Awards and languages</li></ul></div>
+      <div class="card"><span class="tag">Career-oriented path</span><h3>Professional CV</h3><ul><li>Professional summary</li><li>Education</li><li>Work experience</li><li>Business projects</li><li>Technical skills</li><li>Certificates and languages</li></ul></div>
+    </div>
+    <div class="note"><p><strong>Free Word templates:</strong> Prague Dream can provide free CV templates in Word. <a href="#contact">Contact us</a> to request them.</p></div>
+
+    <h2 class="section-title">Letter of recommendation</h2>
+    <p>Choose a referee who knows your work well, such as your bachelor's thesis supervisor, a specialist lecturer, your direct manager or a project mentor. A good recommendation focuses on your academic ability, analytical thinking, research skills, sense of responsibility and suitability for the master's programme.</p>
+    <div class="prompt"><div class="label">Sample email requesting a recommendation letter <button class="copy">Copy email</button></div><div class="body">Dear Professor [Name],
+
+I hope you are doing well.
+
+I am currently preparing my application for the Master's programme in [Programme Name] at [University Name], and I would like to ask whether you would be willing to provide a letter of recommendation in support of my application.
+
+I particularly valued the knowledge and experience I gained during your course in [Course Name], which contributed to my interest in pursuing further studies in this field.
+
+The application deadline is [Date]. I would be happy to provide my CV, academic transcript, motivation letter and further information about the programme.
+
+Thank you very much for considering my request.
+
+Kind regards,
+[Full Name]</div></div>
+
+    <h2 class="section-title">Practise master's interviews with AI</h2>
+    <div class="table-wrap"><table><thead><tr><th>Question category</th><th>Sample question</th></tr></thead><tbody>
+      <tr><td>Motivation</td><td>Why have you decided to pursue a Master's degree?</td></tr>
+      <tr><td>Academic background</td><td>How has your Bachelor's degree prepared you for this programme?</td></tr>
+      <tr><td>Specialisation</td><td>Which academic theories are most relevant to your field?</td></tr>
+      <tr><td>Thesis</td><td>Could you explain your Bachelor's thesis and its main findings?</td></tr>
+      <tr><td>Research methods</td><td>What research methods have you used?</td></tr>
+      <tr><td>Critical thinking</td><td>What are the limitations of your previous research?</td></tr>
+      <tr><td>Changing fields</td><td>Why are you changing your academic field?</td></tr>
+      <tr><td>Career</td><td>How will this programme contribute to your career goals?</td></tr>
+      <tr><td>University choice</td><td>Which courses in our programme interest you most?</td></tr>
+    </tbody></table></div>
+    <div class="prompt"><div class="label">Master's interview practice prompt <button class="copy">Copy prompt</button></div><div class="body">Act as a member of the master's admissions panel for [field] at [university]. Interview me in English or Czech. Focus on specialist knowledge, my bachelor's thesis, research methods, work experience and career goals.
+
+Ask one question at a time. Ask critical follow-up questions based on my answers. After 15 questions, assess my abilities and suggest areas for improvement.</div></div>
+  </div></section>
+</div>
+
+<!-- ======================= DOCTORAL ======================= -->
+<div class="page" id="p-doctoral" data-title="Doctoral Studies" data-group="study">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#study">Study</a><span>/</span>Doctoral</div>
+    <h1>Doctoral Studies</h1>
+    <p>Choose your dissertation topic, find the right supervisor and prepare a strong application.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <div class="note"><p><strong>Our focus:</strong> Prague Dream gives priority to advising doctoral applicants in <strong>International Relations</strong> and <strong>Business and Economics</strong>.</p></div>
+    <h2 class="section-title">Choosing a dissertation topic</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Route 1</span><h3>Based on your own interests</h3><p>Research the university's academic staff to identify a suitable supervisor whose work matches your topic.</p></div>
+      <div class="card"><span class="tag">Route 2</span><h3>Based on university proposals</h3><p>Choose from topics proposed by the university, where a supervisor is already assigned.</p></div>
+    </div>
+    <h2 class="section-title">Application documents</h2>
+    <ul class="checklist card">
+      <li><label><input type="checkbox"><span><strong>Research proposal</strong> – <a href="https://docs.google.com/document/d/1IOaMtc1b__Khy9t8pzyTFJPgmLO48kKT5fPSPkql7Vk/edit?usp=sharing" target="_blank" rel="noopener">open the research proposal template</a></span></label></li>
+      <li><label><input type="checkbox"><span><strong>CV</strong> clearly describing your research (bachelor's thesis, master's thesis, published scientific research); for engineering disciplines, your design projects and other projects</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Letter of recommendation from a supervisor</strong> (if available)</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Letter of recommendation from a former lecturer</strong> (if available)</span></label></li>
+    </ul>
+    <p style="margin-top:24px">Need a doctoral visa appointment? <a href="#visa-booking" style="font-weight:600">See the dedicated doctoral contact →</a></p>
+  </div></section>
+</div>
+
+<!-- ======================= RECOGNITION ======================= -->
+<div class="page" id="p-recognition" data-title="Qualification Recognition (Nostrifikace)" data-group="study">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#study">Study</a><span>/</span>Qualification Recognition</div>
+    <h1>Qualification Recognition (Nostrifikace)</h1>
+    <p>How to have your foreign secondary school diploma recognised for further study in the Czech Republic.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <h2>What is Nostrifikace?</h2>
+    <p>Nostrifikace is the procedure for assessing and recognising foreign qualifications as equivalent to a level of education in the Czech Republic. If you completed secondary school abroad and want to use your diploma for further study, you may need to prove your qualifications according to the university's requirements.</p>
+    <h3>There are two common approaches</h3>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Option 1</span><h3>Assessment during admissions</h3><p>The university or faculty you apply to reviews your documents for admission to that institution. Requirements, fees and deadlines depend on the university.</p><a href="#rec-uni" style="font-weight:600">How to apply →</a></div>
+      <div class="card"><span class="tag">Option 2</span><h3>General Nostrifikace at a regional authority</h3><p>The regional administrative authority assesses foreign secondary school qualifications. Apply according to your place of residence in the Czech Republic; in Prague, check the instructions of the Prague city authorities.</p><a href="#rec-region" style="font-weight:600">How to apply →</a></div>
+    </div>
+    <div class="note warn"><p><strong>Applying to one specific university?</strong> Check its admission requirements first. The university may allow assessment during admissions, but the result is valid <strong>only</strong> for admission to that university.</p></div>
+
+    <h2 class="section-title" id="rec-uni">Applying for recognition at a university</h2>
+    <ul class="checklist card">
+      <li><label><input type="checkbox"><span>Upper secondary school diploma or official evidence of completing secondary education (usually a certified copy)</span></label></li>
+      <li><label><input type="checkbox"><span>Upper secondary school transcript; some universities also require a list of subjects and teaching hours for each subject</span></label></li>
+      <li><label><input type="checkbox"><span>Confirmation that the school is recognised within the education system of the issuing country, if the university requires it</span></label></li>
+      <li><label><input type="checkbox"><span>Confirmation that your diploma entitles you to apply for a bachelor's programme in the issuing country (issued by the school or the competent education authority)</span></label></li>
+      <li><label><input type="checkbox"><span>Official translation into Czech or English if the documents are not in a language the university accepts</span></label></li>
+      <li><label><input type="checkbox"><span>The university's qualification assessment application or form (sometimes generated in the online application system)</span></label></li>
+      <li><label><input type="checkbox"><span>Proof of fee payment, if the university charges an assessment fee</span></label></li>
+    </ul>
+    <div class="note"><p><strong>Submitting:</strong> send the application and documents to the university's legal office. Contact the admissions office for guidance before you submit.</p></div>
+
+    <h2 class="section-title" id="rec-region">Applying for recognition at the regional authority</h2>
+    <ul class="checklist card">
+      <li><label><input type="checkbox"><span>Recognition application on the receiving authority's prescribed form</span></label></li>
+      <li><label><input type="checkbox"><span>Original diploma or certified copy, as required</span></label></li>
+      <li><label><input type="checkbox"><span>Transcript or documents showing subjects and teaching hours</span></label></li>
+      <li><label><input type="checkbox"><span>Evidence that the issuing school belongs to the recognised education system of its country, if this is not stated on the diploma</span></label></li>
+      <li><label><input type="checkbox"><span>Certified Czech translation, as required</span></label></li>
+      <li><label><input type="checkbox"><span>Documents confirming legalisation or authenticity, if required in your case (not necessary if you studied in Vietnam or other European countries)</span></label></li>
+      <li><label><input type="checkbox"><span>Proof of residence in the Czech Republic</span></label></li>
+      <li><label><input type="checkbox"><span>Fee receipt, plus a power of attorney if a representative submits the application while you are outside the Czech Republic</span></label></li>
+    </ul>
+    <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+      <div><h3 style="margin:0">Transcript confirmation template</h3><p class="muted" style="margin:0">Complete it and ask your school administration to sign it.</p></div>
+      <a class="btn btn-primary" href="https://docs.google.com/document/d/1uGsPkrnv0NgMtBbkkly4pw8S-eGm--rjPu8MobIeXFw/edit?tab=t.0" target="_blank" rel="noopener">Open template (Vietnamese high school)</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= VISA OVERVIEW ======================= -->
+<div class="page" id="p-visa" data-title="Visa" data-group="visa">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span>Visa</div>
+    <h1>Student visa and residence</h1>
+    <p>Book your appointment, prepare your documents and follow your application until your residence permit is ready.</p>
+  </div></div>
+  <section class="block"><div class="container">
+    <div class="grid g3">
+      <a class="card" href="#visa-booking"><div class="icon">1</div><h3>Free appointment booking</h3><p>Compare the three free routes to an embassy appointment for students, with tips for each.</p><span class="more">Compare routes →</span></a>
+      <a class="card" href="#visa-documents"><div class="icon">2</div><h3>Application preparation</h3><p>The documents you need, from proof of accommodation to insurance.</p><span class="more">See documents →</span></a>
+      <a class="card" href="#visa-tracking"><div class="icon">3</div><h3>Application tracking</h3><p>Where to follow the status of your application.</p><span class="more">Track application →</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= VISA BOOKING ======================= -->
+<div class="page" id="p-visa-booking" data-title="Free Visa Appointment Booking" data-group="visa">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#visa">Visa</a><span>/</span>Appointment booking</div>
+    <h1>The best free ways to book a visa appointment</h1>
+    <p>Three free routes for students to get an appointment at the Czech Embassy in Hanoi, and when to use each.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <div class="card" style="margin-bottom:22px">
+      <span class="tag">Route 1</span><h3>Apply through Student Mode</h3>
+      <div class="pros-cons">
+        <div class="pros"><strong>Advantages</strong><ul><li>Over 90% assurance of getting a visa appointment</li><li>Free of charge</li></ul></div>
+        <div class="cons"><strong>Disadvantages</strong><ul><li>You must give the university recognised qualifications to qualify.</li><li>Because graduation in Vietnam is relatively late, students who use this route before graduating may start late (possibly deferred to the second semester, or required to reapply).</li></ul></div>
+      </div>
+      <p style="margin:0"><strong>Recommended for:</strong> students who already have the required qualifications and are taking a gap year.</p>
+    </div>
+    <div class="card" style="margin-bottom:22px">
+      <span class="tag">Route 2</span><h3>Apply by email according to the embassy's schedule</h3>
+      <div class="pros-cons">
+        <div class="pros"><strong>Advantages</strong><ul><li>Free of charge</li><li>Several registration periods</li><li>You can request an appointment before graduating if you have been admitted</li><li>Quick notification (within 10 days)</li><li>No need to visit the embassy in person</li><li>Reserved for regular students at recognised institutions, so no competition with other visa purposes (preparatory students cannot book by email)</li></ul></div>
+        <div class="cons"><strong>Disadvantages</strong><ul><li>Only 20 appointments per registration round</li></ul></div>
+      </div>
+      <div class="note"><p><strong>Tip:</strong> Watch the schedule and register as soon as you receive your admission letter, in case appointments run out. Register the moment booking opens, and reapply if no appointment is available.</p></div>
+      <a class="btn btn-primary btn-sm" href="https://mzv.gov.cz/hanoi/en/visas_and_consular_information/visas_1/appointment/appointment_purpose_of_studies_1.html" target="_blank" rel="noopener">Embassy email booking schedule ↗</a>
+    </div>
+    <div class="card" style="margin-bottom:22px">
+      <span class="tag">Route 3</span><h3>Draw a number at the embassy</h3>
+      <div class="pros-cons">
+        <div class="pros"><strong>Advantages</strong><ul><li>More appointments than by email</li><li>Several registration periods</li><li>After four consecutive unsuccessful draws, the embassy assigns you an appointment</li><li>You can request an appointment before graduating if you have been admitted</li><li>Notification on the date set by the embassy</li><li>Each round lasts several weeks, making travel easier to arrange</li></ul></div>
+        <div class="cons"><strong>Disadvantages</strong><ul><li>Registration in person at the embassy</li><li>Travel and submission costs, plus intermediary fees if you can't attend in person</li><li>No guaranteed appointment</li><li>Competition with other visa purposes</li></ul></div>
+      </div>
+      <div class="note"><p><strong>Tip:</strong> Register as soon as you receive your admission letter. Keep checking for updates so you can reapply quickly if you are unsuccessful.</p></div>
+      <a class="btn btn-primary btn-sm" href="https://mzv.gov.cz/hanoi/vi/thong_tin_v_th_th_c_v_cong_tac_l_nh_s/d_n_xin_c_p_gi_y_phep_l_u_tru_d_i_h_n_d.html" target="_blank" rel="noopener">Embassy number-draw information ↗</a>
+    </div>
+    <div class="note"><p><strong>Doctoral candidates:</strong> contact the dedicated address <a href="mailto:hanoi.consulate@mzv.gov.cz">hanoi.consulate@mzv.gov.cz</a> and monitor <a href="https://mzv.gov.cz/hanoi/en/visas_and_consular_information/visas_1/appointment/appointment_purposes_of_scientific.html" target="_blank" rel="noopener">the embassy's page for scientific purposes</a>.</p></div>
+  </div></section>
+</div>
+
+<!-- ======================= VISA DOCUMENTS ======================= -->
+<div class="page" id="p-visa-documents" data-title="Visa Application Preparation" data-group="visa">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#visa">Visa</a><span>/</span>Application preparation</div>
+    <h1>Preparing your visa application</h1>
+    <p>The documents you need for a long-term student residence application.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <div class="note warn"><p>Download the forms and review the requirements carefully at <a href="https://ipc.gov.cz/en/" target="_blank" rel="noopener">ipc.gov.cz</a> before you start.</p></div>
+    <div class="grid g2">
+      <div class="card"><h3>1. Application form</h3><p>Download the current form from the official website.</p></div>
+      <div class="card"><h3>2. Admission letter</h3><p>Public universities such as VŠE usually provide both admission and accommodation documents if you choose to live in a dormitory.</p></div>
+      <div class="card"><h3>3. Proof of accommodation</h3><ul><li>Dormitory, or</li><li>Private accommodation documents</li></ul></div>
+      <div class="card"><h3>4. Proof of financial means</h3><ul><li>Get a Visa bank card. Bring it when you submit your application, together with a photocopy of the card with the CVV covered.</li><li>Bank balance confirmation</li><li>Bank statements</li></ul></div>
+      <div class="card"><h3>5. Translation</h3><p>Explore translation services at Sapa market.</p></div>
+      <div class="card"><h3>6. Criminal record certificate</h3><ul><li>Apply online via VNeID or in person at a public administration office.</li><li>Either type 1 or type 2 is acceptable.</li></ul></div>
+      <div class="card"><h3>7. Insurance</h3><p>Buy comprehensive coverage after your visa is approved. Common providers include PVZP, Maxima and Slavia.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= VISA TRACKING ======================= -->
+<div class="page" id="p-visa-tracking" data-title="Visa Application Tracking" data-group="visa">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#visa">Visa</a><span>/</span>Application tracking</div>
+    <h1>Tracking your application</h1>
+    <p>Stay informed while your application is processed.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <div class="grid g2">
+      <div class="card"><div class="icon">1</div><h3>Check the official website</h3><p>Visit the Ministry of the Interior's information portal for updates and instructions.</p><a class="btn btn-primary btn-sm" href="https://ipc.gov.cz/en/" target="_blank" rel="noopener">Go to ipc.gov.cz ↗</a></div>
+      <div class="card"><div class="icon">2</div><h3>Monitor your email and phone</h3><p>Notifications about your application may arrive by email or phone, so check both regularly.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= CAREERS OVERVIEW ======================= -->
+<div class="page" id="p-careers" data-title="Careers" data-group="careers">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span>Careers</div>
+    <h1>Build your career in Czechia</h1>
+    <p>Find part-time jobs and internships, write a strong CV and cover letter, and build a personal brand.</p>
+  </div></div>
+  <section class="block"><div class="container">
+    <div class="grid g4">
+      <a class="card" href="#jobs"><div class="icon">1</div><h3>Job search websites</h3><p>Where to find part-time jobs and internships, plus useful keywords.</p><span class="more">Read guide →</span></a>
+      <a class="card" href="#cv"><div class="icon">2</div><h3>How to write a CV</h3><p>Structure, steps, Google's XYZ formula and AI prompts.</p><span class="more">Read guide →</span></a>
+      <a class="card" href="#cover-letter"><div class="icon">3</div><h3>How to write a cover letter</h3><p>The four-part European formula and golden rules.</p><span class="more">Read guide →</span></a>
+      <a class="card" href="#personal-brand"><div class="icon">4</div><h3>How to build a personal brand</h3><p>LinkedIn optimisation and your own portfolio website.</p><span class="more">Read guide →</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- shared career subnav is injected by JS into .career-sub -->
+
+<!-- ======================= JOBS ======================= -->
+<div class="page" id="p-jobs" data-title="Job Search Websites" data-group="careers">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#careers">Careers</a><span>/</span>Job search websites</div>
+    <h1>Job search websites</h1>
+    <p>Where to look for part-time work and internships in the Czech Republic.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <ul class="subnav career-sub"></ul>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Part-time jobs</span><h3>Facebook groups and company websites</h3><ul>
+        <li>"Mothers and Babies in Czechia" group</li>
+        <li>"Job Seekers / Employers in the Czech Republic" group</li>
+        <li>Jobs for Foreigners Prague</li>
+        <li>Websites of the Czech branches of McDonald's, KFC, Popeyes, New Yorker, Primark, Flying Tiger and others</li>
+        <li><a href="https://www.jobs.cz/" target="_blank" rel="noopener">jobs.cz</a></li></ul></div>
+      <div class="card"><span class="tag">Internships</span><h3>Professional job platforms</h3><ul>
+        <li><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.glassdoor.com/" target="_blank" rel="noopener">Glassdoor</a></li>
+        <li><a href="https://www.indeed.com/" target="_blank" rel="noopener">Indeed</a></li>
+        <li><a href="https://www.jobs.cz/" target="_blank" rel="noopener">jobs.cz</a></li></ul>
+        <p class="muted" style="font-size:.93rem;margin-top:10px">Tip: ask AI to generate search keywords for the jobs you are targeting.</p></div>
+    </div>
+    <h2 class="section-title">Useful keywords</h2>
+    <div class="table-wrap"><table><thead><tr><th>Keyword</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td>stáž</td><td>Internship (Czech)</td></tr>
+      <tr><td>internship</td><td>Work placement; common in English job postings</td></tr>
+      <tr><td>junior</td><td>Position for newcomers</td></tr>
+      <tr><td>student job</td><td>Employment for students</td></tr>
+      <tr><td>entry level</td><td>Entry-level position</td></tr>
+    </tbody></table></div>
+  </div></section>
+</div>
+
+<!-- ======================= CV ======================= -->
+<div class="page" id="p-cv" data-title="How to Write a CV" data-group="careers">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#careers">Careers</a><span>/</span>How to write a CV</div>
+    <h1>How to write a CV</h1>
+    <p>A CV should be concise, easy to read and focused on what employers need to know. For beginners, one page is usually enough.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <ul class="subnav career-sub"></ul>
+    <h2>Suggested structure</h2>
+    <ol class="steps">
+      <li><strong>Contact information:</strong> full name, professional email, phone number and city of residence.</li>
+      <li><strong>Short introduction:</strong> what you study, your skills and the position you are seeking.</li>
+      <li><strong>Experience:</strong> jobs, internships, volunteering or university projects.</li>
+      <li><strong>Education:</strong> institution, field of study and dates.</li>
+      <li><strong>Skills:</strong> languages, software, customer communication or other relevant skills.</li>
+      <li><strong>Languages:</strong> state your actual proficiency.</li>
+      <li><strong>Additional information:</strong> availability, suitable working hours, or a driving licence if required.</li>
+    </ol>
+
+    <h2 class="section-title">Steps to prepare your CV</h2>
+    <div class="card" style="margin-bottom:16px"><span class="tag">Step 1</span><p style="margin:0">Write a <strong>base CV</strong> with all your experience, courses, certificates and skills.</p></div>
+    <div class="card" style="margin-bottom:6px"><span class="tag">Step 2</span><p>Read the job description and <strong>tailor your CV</strong>: remove irrelevant experience and emphasise relevant experience. You can use AI for this step.</p></div>
+    <div class="prompt"><div class="label">Sample prompt: tailor your CV to a job <button class="copy">Copy prompt</button></div><div class="body">Act as a recruitment (HR) and career advisory specialist in the European market. Help me tailor my base CV to the job description (JD) below.
+
+Follow these four requirements precisely:
+1. Keyword analysis: Extract the most important skills, requirements and keywords from the JD and work them naturally into the CV to optimise it for applicant tracking systems (ATS).
+2. Selection and organisation: Remove or minimise irrelevant experience, courses and skills from the base CV. Give the most relevant experience prominence.
+3. Tailoring: Rewrite the bullet points for relevant experience using Action Verb + Task/Tool + Specific Result. Use professional, concise language aligned with the JD.
+4. Absolute honesty: Only restructure and highlight information already in my base CV; never invent experience or figures. Where extra metrics would strengthen the CV, leave suggestions in square brackets [e.g. increased by X%…] for me to fill in.
+
+--- [Paste the Job Description (JD) here]
+
+--- [Paste your base CV here]</div></div>
+    <div class="card"><span class="tag">Step 3</span><p style="margin:0">Review the content, formatting, order of experience and spelling before you submit.</p></div>
+
+    <h2 class="section-title">Describe your experience with Google's XYZ formula</h2>
+    <p>Google's XYZ formula, popularised by Laszlo Bock (former Senior Vice President of People Operations at Google), is considered the gold standard for CV experience descriptions. It turns dull lists of duties into statements that show you deliver results.</p>
+    <div class="note" style="font-size:1.08rem"><p><strong>"Accomplished [X] as measured by [Y], by doing [Z]."</strong></p></div>
+    <div class="grid g3">
+      <div class="card"><div class="icon">X</div><h3>Achievement / result</h3><p>What positive outcome came from your work? Growth, cost savings, shorter processing times, better quality…</p></div>
+      <div class="card"><div class="icon">Y</div><h3>Specific metric</h3><p>Use figures (percentages, quantities, money, time) to show the scale and impact of X.</p></div>
+      <div class="card"><div class="icon">Z</div><h3>Action / method</h3><p>Which skill, tool or strategy did you use to achieve the result?</p></div>
+    </div>
+    <h3 class="section-title">Before and after applying XYZ</h3>
+    <div class="table-wrap"><table><thead><tr><th>Field / position</th><th>Conventional wording (duties)</th><th>XYZ wording (results)</th></tr></thead><tbody>
+      <tr><td>Marketing / Communications</td><td>Managed the fan page and wrote promotional posts for club events.</td><td>Increased event registrations by 45% (X + Y) by implementing a 10-post content campaign combined with targeted Instagram advertising (Z).</td></tr>
+      <tr><td>Business / Sales</td><td>Sourced new customers and advised them on company products.</td><td>Generated EUR 15,000 in new revenue in Q3 (X + Y) by developing a B2B cold-email outreach process and optimising consultation scripts (Z).</td></tr>
+      <tr><td>Legal / Administration</td><td>Drafted contracts and reviewed legal documents.</td><td>Reduced contract approval time by 30% (X + Y) by standardising 12 bilingual contract templates and establishing a three-step risk review process (Z).</td></tr>
+      <tr><td>Student / Research (limited work experience)</td><td>Participated in a research group and analysed survey data for a thesis.</td><td>Completed a consumer behaviour analysis report graded A, top 5% of the cohort (X + Y), by collecting and processing data from 350 surveys in SPSS (Z).</td></tr>
+    </tbody></table></div>
+    <h3 class="section-title">No exact figures? Three ways to still use XYZ</h3>
+    <ol class="steps">
+      <li><strong>Use reasonable estimates:</strong> "approximately 20%", "over 50 customers", "an average of 15 hours/week".</li>
+      <li><strong>Measure frequency or scale:</strong> if revenue or percentages are unavailable, use workload figures ("Managed a EUR 5,000 budget", "Trained 12 new employees", "Handled 40+ requests daily").</li>
+      <li><strong>Vary the order:</strong> you don't have to follow X-Y-Z rigidly. Z-X-Y often reads more naturally, e.g. "Optimised data entry using Excel [Z], reducing errors by 50% [Y] and saving four working hours per week [X]".</li>
+    </ol>
+    <div class="prompt"><div class="label">AI prompt: rewrite your CV with XYZ <button class="copy">Copy prompt</button></div><div class="body">Rewrite the following experience descriptions using Google's XYZ formula (Accomplished [X] as measured by [Y], by doing [Z]) in professional English for a CV.
+
+Requirements:
+1. Start each bullet point with a strong action verb.
+2. Highlight results and impact rather than listing duties.
+3. If my original description lacks metrics [Y], insert reasonable suggested metrics in square brackets [e.g. by X% / for Y clients] for me to fill in with real information.
+
+My current experience descriptions:
+[Paste your current experience bullet points here]</div></div>
+  </div></section>
+</div>
+
+<!-- ======================= COVER LETTER ======================= -->
+<div class="page" id="p-cover-letter" data-title="How to Write a Cover Letter" data-group="careers">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#careers">Careers</a><span>/</span>Cover letter</div>
+    <h1>How to write a cover letter</h1>
+    <p>A good European cover letter is not a copy of your CV. It connects your experience, the company's needs and your genuine motivation.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <ul class="subnav career-sub"></ul>
+    <p class="lead">The standard formula: one A4 page at most, roughly 250–400 words, in four concise parts.</p>
+    <h2 class="section-title">The four parts of a cover letter</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag">Part 1</span><h3>Header and salutation</h3><ul>
+        <li><strong>Contact information:</strong> your name, phone, email and LinkedIn link at the top, with the date and company name.</li>
+        <li><strong>Salutation:</strong> find the recruiter's name on LinkedIn or in the job description and write "Dear Mr./Ms. [Surname],". Otherwise use "Dear Hiring Manager," or "Dear [Department Name] Team,". Avoid "To Whom It May Concern", which sounds outdated and impersonal.</li></ul></div>
+      <div class="card"><span class="tag">Part 2</span><h3>Opening: the hook</h3><p>Make an impression in the first three sentences: state the position, where you found it and your strongest selling point.</p>
+        <p class="muted" style="font-size:.93rem"><strong>Formula:</strong> I am applying for [Position] at [Company]. With [X years of experience / educational background in…] and [strongest XYZ achievement], I believe I can contribute directly to [specific company objective/project].</p></div>
+      <div class="card"><span class="tag">Part 3</span><h3>Body: competence and fit</h3><ul>
+        <li><strong>Paragraph 1 – what you bring:</strong> pick two or three key requirements and tell a short story that proves your ability. Explain what you did and the results; don't repeat your CV.</li>
+        <li><strong>Paragraph 2 – why this company:</strong> European employers value genuine motivation (cultural fit). Name a project, product, value or strategic direction you admire and want to support.</li></ul></div>
+      <div class="card"><span class="tag">Part 4</span><h3>Conclusion and call to action</h3><ul>
+        <li>Restate your enthusiasm for an interview to discuss how you could support the team.</li>
+        <li>Thank the reader and sign off formally ("Sincerely," / "Best regards,").</li></ul></div>
+    </div>
+    <h2 class="section-title">Golden rules</h2>
+    <ol class="steps">
+      <li><strong>Never send the same letter to every company.</strong> Changing only the company name while keeping generic content is a leading reason for rejection.</li>
+      <li><strong>Focus on giving, not receiving.</strong> Avoid "This job will help me learn many things…". Write "My data analysis skills will help the team optimise…" instead.</li>
+      <li><strong>Match your CV design.</strong> Use the same font (Arial, Calibri, Garamond…), size (10.5–12 pt) and heading colour for a professional application package.</li>
+    </ol>
+    <div class="prompt"><div class="label">AI prompt: write a strong cover letter <button class="copy">Copy prompt</button></div><div class="body">Act as a recruitment consultant in the European market. Based on my CV and the JD below, write a professional, persuasive and natural English cover letter.
+
+Mandatory requirements:
+1. Length: approximately 250–350 words (one A4 page), in four coherent paragraphs.
+2. Engaging opening: avoid clichés; lead with my strongest relevant value or achievement.
+3. Problem-solving body: connect two or three of my strongest skills or experiences to the key JD requirements (with real CV metrics where available).
+4. Company personalisation: show understanding of and genuine interest in the company's field or product mentioned in the JD.
+5. Tone: confident, sincere and professional (not overly ornate or mechanical).
+
+--- [Paste the Job Description (JD) here]
+
+--- [Paste your CV here]</div></div>
+  </div></section>
+</div>
+
+<!-- ======================= PERSONAL BRAND ======================= -->
+<div class="page" id="p-personal-brand" data-title="How to Build a Personal Brand" data-group="careers">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#careers">Careers</a><span>/</span>Personal brand</div>
+    <h1>How to build a personal brand</h1>
+    <p>Stand out to recruiters with an optimised LinkedIn profile and a personal website.</p>
+  </div></div>
+  <section class="block"><div class="container narrow">
+    <ul class="subnav career-sub"></ul>
+    <h2>Part 1: Your personal brand on LinkedIn</h2>
+    <p>LinkedIn is a living business card and a place to connect directly with your professional community.</p>
+    <h3 class="section-title">1. Optimise your profile's first impression</h3>
+    <ul>
+      <li><strong>Profile photo and banner:</strong> a sharp photo, professional clothing and a simple background (face forward, natural smile). Design a clean banner in Canva showing your expertise, career motto or contact information.</li>
+      <li><strong>Headline:</strong> don't just write your job title or "Student at…". Use the formula <em>[Title / Major] | [Core skills / industry keywords] | [Value you bring]</em>.<br><span class="muted">Example: Business Administration Student | Data Analysis &amp; Market Research | Helping brands turn data into actionable growth strategies</span></li>
+      <li><strong>About:</strong> write in the first person, in about three short paragraphs: (1) who you are and what you're passionate about, (2) your strongest skills and achievements, with figures, (3) your career goals and an invitation to connect.</li>
+      <li><strong>Featured:</strong> pin your best work to the top: your latest CV, outstanding thesis or research, your personal website or high-engagement posts.</li>
+    </ul>
+    <h3 class="section-title">2. Content strategy: three pillars</h3>
+    <p>To attract recruiters, post consistently once or twice a week around these themes:</p>
+    <div class="grid g3">
+      <div class="card"><h3>Learn in public</h3><p>Summarise what you learned from a course or specialist book, or how you solved a practical problem.</p></div>
+      <div class="card"><h3>Industry insights</h3><p>Concise, thoughtful commentary on industry news or emerging trends.</p></div>
+      <div class="card"><h3>Personal growth</h3><p>Lessons from internships, extracurricular activities or adapting to international workplaces.</p></div>
+    </div>
+    <h3 class="section-title">3. Strategic networking</h3>
+    <ul>
+      <li>When you invite recruiters, lecturers or experienced professionals to connect, always add a short note explaining why (e.g. you admired their post, or you share a university).</li>
+      <li>Spend ten minutes a day leaving thoughtful comments (not just "Great post!") on industry experts' posts to increase your visibility.</li>
+    </ul>
+
+    <h2 class="section-title">Part 2: Your personal website or portfolio</h2>
+    <p>LinkedIn follows a standard template; a personal website is your own home, where you can show your distinctive strengths and depth of expertise.</p>
+    <h3 class="section-title">Four core sections</h3>
+    <ol class="steps">
+      <li><strong>Home / hero:</strong> a sharp personal positioning statement at the top, plus a button to your portfolio or contact page.</li>
+      <li><strong>About me:</strong> your journey, core values, education and professional skills (optionally a CV download button).</li>
+      <li><strong>Projects / portfolio:</strong> the most important section. Present three to five representative projects (research, marketing campaigns, data models, articles…) as <em>Context/Problem → Your solution → Results</em>.</li>
+      <li><strong>Blog / writing:</strong> publish analyses and specialist essays to show your logical thinking and writing ability.</li>
+    </ol>
+    <h3 class="section-title">Quick, affordable platforms</h3>
+    <div class="grid g3">
+      <div class="card"><span class="tag">No code</span><p>Notion (with Super.so or Potion to turn pages into websites), Carrd.co (light, ideal for a one-page intro), Wix or WordPress.com.</p></div>
+      <div class="card"><span class="tag">Some design skills</span><p>Framer or Webflow for a modern, smooth interface.</p></div>
+      <div class="card"><span class="tag">Domain</span><p>Buy a domain matching your real name (e.g. yourname.com or yourname.eu) to show up better in Google results.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= DETAILED GUIDANCE ======================= -->
+<div class="page" id="p-guidance" data-title="Detailed Guidance" data-group="guidance">
+  <section class="hero" style="padding:56px 0 64px">
+    <div class="container hero-grid">
+      <div>
+        <div class="crumbs"><a href="#home">Home</a><span>/</span><span style="color:#fff;margin:0">Detailed Guidance</span></div>
+        <h1>Detailed guidance, one step or the whole journey</h1>
+        <p>Choose the area where you need help, and tell me about your goals and budget. I'll build a roadmap that fits you.</p>
+        <div class="actions"><a class="btn btn-gold" href="#contact">Request guidance</a></div>
+      </div>
+      <div class="hero-img"><img src="images/guidance.jpg" alt="Students talking together in a classroom" width="300" height="200"></div>
+    </div>
+  </section>
+  <section class="block"><div class="container">
+    <h2>Guidance options</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <a class="card" href="#contact"><div class="icon">1</div><h3>Programme selection</h3><span class="more">Ask about this →</span></a>
+      <a class="card" href="#contact"><div class="icon">2</div><h3>Admission applications and entrance exam / interview preparation</h3><span class="more">Ask about this →</span></a>
+      <a class="card" href="#contact"><div class="icon">3</div><h3>Visa application procedures</h3><span class="more">Ask about this →</span></a>
+      <a class="card" href="#contact"><div class="icon">4</div><h3>Biometric appointment booking and residence card collection</h3><span class="more">Ask about this →</span></a>
+      <a class="card" href="#contact"><div class="icon">5</div><h3>Studying</h3><span class="more">Ask about this →</span></a>
+      <a class="card" href="#contact"><div class="icon">6</div><h3>Job seeking</h3><span class="more">Ask about this →</span></a>
+      <a class="card" href="#contact" style="background:var(--g50);border-color:var(--g200)"><div class="icon" style="background:var(--g700);color:#fff">★</div><h3>End-to-end support</h3><span class="more">Ask about this →</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= FEATURED STUDENTS ======================= -->
+<div class="page" id="p-students" data-title="Featured Prague Dream Students" data-group="students">
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a><span>/</span>Featured Students</div>
+    <h1>Featured Prague Dream students</h1>
+    <p>Meet some of the students building their futures in the Czech Republic.</p>
+  </div></div>
+  <section class="block"><div class="container">
+    <div class="grid g4">
+      <article class="card student"><img src="images/duy-bach.jpg" alt="Duy Bách standing on a Prague street in a white suit" loading="lazy"><div class="txt"><h3>Duy Bách</h3><span class="tag">International Business · Metropolitan University Prague</span><p>An International Business student and makeup artist who has worked with many well-known artists in Czechia and other European countries, and who runs a trending personal brand page on TikTok.</p></div></article>
+      <article class="card student"><img src="images/hoang-ly.jpg" alt="Hoàng Ly in a park in autumn" loading="lazy"><div class="txt"><h3>Hoàng Ly</h3><span class="tag">Business Administration · Prague University of Economics and Business</span><p>Her journey in business began at a very young age, helping to run her family's restaurant and hotel. After graduating, she plans to launch her own startup in the beauty industry built on sustainable values.</p></div></article>
+      <article class="card student"><img src="images/minh-quan.jpg" alt="Minh Quân in front of the Prague University of Economics building" loading="lazy"><div class="txt"><h3>Minh Quân</h3><span class="tag">Economics · Data analytics and finance</span><p>An Economics student specialising in data analytics and finance. He is also interested in human behaviour and psychology in managerial economics, and won an award in 2021 for his research project on narcissism.</p></div></article>
+      <article class="card student"><img src="images/chau-anh.jpg" alt="Châu Anh sitting at a café" loading="lazy"><div class="txt"><h3>Châu Anh</h3><span class="tag">International Business</span><p>An International Business student with a great passion for baking. She runs her own online store for baked goods and Vietnamese cakes while studying.</p></div></article>
+    </div>
+  </div></section>
+</div>
+
+</main>
+
+<!-- ======================= SHARED CALL TO ACTION (shown on every page) ======================= -->
+<section class="cta" id="contact" aria-labelledby="cta-title">
+  <div class="container cta-box">
+    <div>
+      <div class="eyebrow" style="color:var(--gold)">Get your personal roadmap</div>
+      <h2 id="cta-title">Tell me about your plans</h2>
+      <p>Please describe your requirements, aspirations and financial budget as specifically as possible so I can provide a suitable roadmap!</p>
+      <p style="margin-bottom:6px">The form asks for:</p>
+      <ul><li>Your name and email</li><li>A social media link (if available)</li><li>The specific guidance you need</li></ul>
+    </div>
+    <div class="actions">
+      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLScyuX-LD4riVy7MfMdv9Lo9D4_wIVWwagjWfYbU4mwkQnOuCA/viewform?usp=publish-editor" target="_blank" rel="noopener">Fill in the consultation form ↗</a>
+      <a class="btn btn-light" href="mailto:haanhthu0501@gmail.com">Email haanhthu0501@gmail.com</a>
+      <p class="small">Or message the <a href="https://www.facebook.com/profile.php?id=100090745718196" target="_blank" rel="noopener">Prague Dream Facebook page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#25704f"/><path d="M8 24h18M10 24V15l3-4 3 4v9M18 24V12l2-4 2 4v12M24 24v-6l1.5-2 1.5 2v6" stroke="#e3b04b" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>Prague Dream</a>
+        <p>Personalised roadmaps for studying, living and building a career in the Czech Republic.</p>
+      </div>
+      <div><h4>Study</h4><ul><li><a href="#bachelor">Bachelor's</a></li><li><a href="#master">Master's</a></li><li><a href="#doctoral">Doctoral</a></li><li><a href="#recognition">Qualification recognition</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#visa">Visa</a></li><li><a href="#careers">Careers</a></li><li><a href="#guidance">Detailed guidance</a></li><li><a href="#students">Featured students</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li>Phone: <a href="tel:+420770636474">+420 770 636 474</a></li>
+        <li>Email: <a href="mailto:haanhthu0501@gmail.com">haanhthu0501@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100090745718196" target="_blank" rel="noopener">Prague Dream Facebook page</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100050597958429" target="_blank" rel="noopener">Thư's personal Facebook</a></li></ul></div>
+    </div>
+    <div class="bottom">© <span id="yr"></span> Prague Dream. Information on this site is for guidance only; always confirm requirements with universities and official authorities.</div>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var pages = document.querySelectorAll('.page');
+  var ids = {}; pages.forEach(function(p){ ids[p.id.slice(2)] = p; });
+  var levelFrom = 'bachelor';      // remembers Bachelor's vs Master's for shared pages A4–A6
+  var nav = document.getElementById('mainnav');
+  var burger = document.querySelector('.burger');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // career sub-navigation (one definition, injected into each career page)
+  var careerLinks = [['jobs','Job Search Websites'],['cv','How to Write a CV'],['cover-letter','Cover Letter'],['personal-brand','Personal Brand']];
+  document.querySelectorAll('.career-sub').forEach(function(ul){
+    ul.innerHTML = careerLinks.map(function(l){ return '<li><a href="#'+l[0]+'" data-k="'+l[0]+'">'+l[1]+'</a></li>'; }).join('');
+  });
+
+  function closeMenus(){
+    document.querySelectorAll('nav.main li.open').forEach(function(li){ li.classList.remove('open'); li.querySelector('.dd').setAttribute('aria-expanded','false'); });
+  }
+
+  function route(){
+    var hash = decodeURIComponent(location.hash.slice(1)) || 'home';
+    var target = null, anchor = null;
+    if (hash === 'contact') { scrollToEl(document.getElementById('contact')); return; }
+    if (ids[hash]) target = hash;
+    else {
+      var el = document.getElementById(hash);
+      if (el) { var pg = el.closest('.page'); if (pg) { target = pg.id.slice(2); anchor = el; } }
+    }
+    if (!target) target = 'home';
+    var page = ids[target];
+    if (target === 'bachelor' || target === 'master') levelFrom = target;
+    pages.forEach(function(p){ p.classList.toggle('active', p === page); });
+    // context-aware back links on shared pages
+    page.querySelectorAll('.js-back').forEach(function(a){
+      a.href = '#'+levelFrom;
+      a.textContent = '← Back to ' + (levelFrom === 'master' ? "Master's Studies" : "Bachelor's Studies");
+    });
+    document.title = page.dataset.title + ' – Prague Dream';
+    var group = page.dataset.group;
+    document.querySelectorAll('[data-nav]').forEach(function(n){ n.classList.toggle('active', n.dataset.nav === group); });
+    page.querySelectorAll('.career-sub a').forEach(function(a){ a.classList.toggle('current', a.dataset.k === target); });
+    closeMenus(); nav.classList.remove('open'); document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded','false');
+    if (anchor) setTimeout(function(){ scrollToEl(anchor); }, 30);
+    else window.scrollTo(0,0);
+  }
+  function scrollToEl(el){ var y = el.getBoundingClientRect().top + window.pageYOffset - 84; window.scrollTo({top:y, behavior:'smooth'}); }
+  window.addEventListener('hashchange', route);
+
+  // remember which level opened a shared page
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-from]'); if (a) levelFrom = a.dataset.from;
+    // same-hash clicks (e.g. #contact twice) still scroll
+    var h = e.target.closest('a[href^="#"]');
+    if (h && h.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+  });
+
+  // dropdowns
+  document.querySelectorAll('nav.main .dd').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var li = btn.parentElement, open = li.classList.contains('open');
+      closeMenus();
+      if (!open){ li.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+  if (window.matchMedia('(hover:hover) and (min-width:1021px)').matches){
+    document.querySelectorAll('nav.main li.has-sub').forEach(function(li){
+      li.addEventListener('mouseenter', function(){ closeMenus(); li.classList.add('open'); li.querySelector('.dd').setAttribute('aria-expanded','true'); });
+      li.addEventListener('mouseleave', function(){ li.classList.remove('open'); li.querySelector('.dd').setAttribute('aria-expanded','false'); });
+    });
+  }
+  document.addEventListener('click', function(e){ if (!e.target.closest('nav.main')) closeMenus(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenus(); });
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // copy buttons
+  var toast = document.querySelector('.toast');
+  function showToast(t){ toast.textContent = t; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = b.dataset.copy ? document.querySelector(b.dataset.copy) : b.closest('.prompt').querySelector('.body');
+      var text = src.innerText.trim();
+      var done = function(){ showToast('Copied to clipboard'); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+      function fallback(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(err){ showToast('Select the text to copy'); } ta.remove(); }
+    });
+  });
+
+  // prompt generators
+  function v(id, fallback){ var x = document.getElementById(id).value.trim(); return x || fallback; }
+  function genBa(){
+    document.getElementById('ba-out').textContent =
+      'I am a Vietnamese school/university student seeking university admission in Czechia. ' +
+      'Field of interest: ' + v('ba-field','Not specified') + '. ' +
+      'Language of instruction: ' + v('ba-lang','') + '. ' +
+      'Current proficiency: ' + v('ba-level','') + '. ' +
+      'Location: ' + v('ba-city','Anywhere in Czechia') + '. ' +
+      'Budget: ' + v('ba-budget','Not specified') + '. ' +
+      'Intended academic year: ' + v('ba-year','Not specified') + '. ' +
+      'Qualifications and abilities: ' + v('ba-extra','Not provided') + '.\n\n' +
+      'Find suitable programmes and create a table with university, faculty, programme name, duration, tuition, language requirements, entrance exams, application deadlines, fees, qualification recognition requirements and official admissions links. Use official sources only, specify the admission year and do not speculate about unpublished information. Analyse the advantages and disadvantages of each option and propose a preparation plan.';
+  }
+  function genMa(){
+    document.getElementById('ma-out').textContent =
+      'I want to apply for a master\'s programme in Czechia.\n\n' +
+      'Bachelor\'s field: ' + v('ma-ba','Not specified') + '.\n' +
+      'Desired master\'s field: ' + v('ma-field','Not specified') + '.\n' +
+      'Language of instruction: ' + v('ma-lang','') + '.\n' +
+      'Location: ' + v('ma-city','Anywhere in Czechia') + '.\n' +
+      'Goal: ' + v('ma-goal','') + '.\n' +
+      'Budget: ' + v('ma-budget','Not specified') + '.\n' +
+      'Admission year: ' + v('ma-year','Not specified') + '.\n' +
+      'GPA, certificates, experience, completed courses and research interests: ' + v('ma-extra','Not provided') + '.\n\n' +
+      'Find suitable programmes. Assess compatibility between my bachelor\'s degree and the master\'s field, credit requirements, prerequisites, GPA, language, entrance exams, tuition, scholarships, deadlines, curriculum, internships, Double Degree opportunities and career prospects. Create a comparison table, cite official admission sources and identify unpublished information. Do not speculate about admission chances.';
+  }
+  ['gen-ba','gen-ma'].forEach(function(id){
+    var f = document.getElementById(id), fn = id === 'gen-ba' ? genBa : genMa;
+    f.addEventListener('input', fn); f.addEventListener('change', fn); fn();
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
